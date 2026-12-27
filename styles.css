@@ -2,16 +2,25 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
   font-family: Arial, sans-serif;
   background: #fff7f5;
   color: #493b3b;
 }
 
 header {
+  width: 100%;
   background: #f5dddd;
-  padding: 25px 18px;
+  padding: 25px 16px;
   text-align: center;
   border-radius: 0 0 25px 25px;
 }
@@ -24,17 +33,22 @@ header h1 {
 
 header p {
   font-size: 14px;
+  line-height: 1.5;
 }
 
 main {
   width: 100%;
   max-width: 600px;
-  margin: auto;
-  padding: 18px;
+  margin: 0 auto;
+  padding: 16px;
+  display: block;
 }
 
 .welcome,
 .registration {
+  display: block;
+  width: 100%;
+  min-width: 0;
   background: white;
   padding: 22px;
   margin-top: 20px;
@@ -44,22 +58,35 @@ main {
 
 h2 {
   color: #a65d70;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+p {
+  line-height: 1.6;
 }
 
 .registration form {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 label {
+  display: block;
+  width: 100%;
   font-weight: bold;
+  line-height: 1.5;
   margin-top: 8px;
 }
 
 input,
 textarea {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 13px;
   border: 1px solid #e5caca;
   border-radius: 10px;
@@ -74,6 +101,8 @@ textarea {
 }
 
 button {
+  display: block;
+  width: 100%;
   background: #bd788c;
   color: white;
   border: none;
@@ -90,15 +119,44 @@ button:active {
 }
 
 #babyResult {
+  width: 100%;
   margin-top: 18px;
-  line-height: 1.6;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 footer {
+  width: 100%;
   text-align: center;
   padding: 20px;
   color: #987b7b;
   font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 22px 14px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .welcome,
+  .registration {
+    padding: 18px;
+    margin-top: 16px;
+    border-radius: 16px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
 }
 
 @media (min-width: 700px) {
