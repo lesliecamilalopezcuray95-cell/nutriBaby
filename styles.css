@@ -5,45 +5,104 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #fff7f5;
+  background: #fff7f5;
   color: #493b3b;
 }
 
 header {
-  background-color: #f8e1e1;
+  background: #f5dddd;
+  padding: 25px 18px;
   text-align: center;
-  padding: 30px 20px;
+  border-radius: 0 0 25px 25px;
 }
 
 header h1 {
   color: #a65d70;
-  font-size: 36px;
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 header p {
-  font-size: 16px;
+  font-size: 14px;
 }
 
-.welcome {
+main {
+  width: 100%;
   max-width: 600px;
-  margin: 70px auto;
-  padding: 35px 25px;
-  text-align: center;
-  background-color: white;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome,
+.registration {
+  background: white;
+  padding: 22px;
+  margin-top: 20px;
   border-radius: 20px;
   box-shadow: 0 4px 15px #eadada;
 }
 
-.welcome h2 {
+h2 {
   color: #a65d70;
 }
 
+.registration form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5caca;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  background: #fffafa;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
 button {
-  background-color: #c77d91;
+  background: #bd788c;
   color: white;
   border: none;
-  padding: 13px 28px;
   border-radius: 12px;
+  padding: 15px;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
+  margin-top: 12px;
+}
+
+button:active {
+  background: #a65d70;
+}
+
+#babyResult {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #987b7b;
+  font-size: 13px;
+}
+
+@media (min-width: 700px) {
+  main {
+    padding: 30px;
+  }
 }

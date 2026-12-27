@@ -3,28 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8e9e9">
+  <meta name="theme-color" content="#fff4f2">
   <title>NutriBaby</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+
   <header>
     <h1>NutriBaby 🍼</h1>
-    <p>Una alimentación infantil organizada y segura.</p>
+    <p>Alimentación infantil, organizada con cariño.</p>
   </header>
 
   <main>
     <section class="welcome">
-      <h2>¡Bienvenidos a NutriBaby!</h2>
+      <h2>¡Bienvenidos!</h2>
       <p>
-        Organiza las comidas de tu bebé, descubre recetas
-        y aprende sobre alimentación infantil.
+        Un espacio para organizar y comprender
+        la alimentación de tu bebé.
       </p>
-      <button id="startButton">Comenzar</button>
     </section>
+
+    <section class="registration">
+      <h2>Registra a tu bebé</h2>
+      <p>Completa la siguiente información.</p>
+
+      <form id="babyForm">
+
+        <label for="babyName">Nombre o apodo</label>
+        <input
+          type="text"
+          id="babyName"
+          placeholder="Ej. Mi pequeño"
+          required
+        >
+
+        <label for="birthDate">Fecha de nacimiento</label>
+        <input
+          type="date"
+          id="birthDate"
+          required
+        >
+
+        <label for="allergies">Alergias conocidas</label>
+        <textarea
+          id="allergies"
+          placeholder="Escribe las alergias conocidas o indica ninguna conocida."
+        ></textarea>
+
+        <label for="feedingInfo">Información sobre su alimentación</label>
+        <textarea
+          id="feedingInfo"
+          placeholder="Información relevante sobre su alimentación..."
+        ></textarea>
+
+        <button type="submit">Registrar bebé</button>
+
+      </form>
+
+      <div id="babyResult"></div>
+    </section>
+
   </main>
 
+  <footer>
+    <p>NutriBaby © 2026</p>
+  </footer>
+
   <script src="script.js"></script>
+
 </body>
 </html>
