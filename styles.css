@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff7f5;
+  color: #493b3b;
+}
+
+header {
+  background-color: #f8e1e1;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header h1 {
+  color: #a65d70;
+  font-size: 36px;
+}
+
+header p {
+  font-size: 16px;
+}
+
+.welcome {
+  max-width: 600px;
+  margin: 70px auto;
+  padding: 35px 25px;
+  text-align: center;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #eadada;
+}
+
+.welcome h2 {
+  color: #a65d70;
+}
+
+button {
+  background-color: #c77d91;
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
