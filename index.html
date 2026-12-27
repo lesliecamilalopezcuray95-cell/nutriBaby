@@ -16,6 +16,7 @@
   </header>
 
   <main>
+
     <section class="welcome">
       <h2>¡Bienvenidos!</h2>
       <p>
@@ -24,7 +25,7 @@
       </p>
     </section>
 
-    <section class="registration">
+    <section class="registration" id="registration">
       <h2>Registra a tu bebé</h2>
       <p>Completa la siguiente información.</p>
 
@@ -51,7 +52,9 @@
           placeholder="Escribe las alergias conocidas o indica ninguna conocida."
         ></textarea>
 
-        <label for="feedingInfo">Información sobre su alimentación</label>
+        <label for="feedingInfo">
+          Información sobre su alimentación
+        </label>
         <textarea
           id="feedingInfo"
           placeholder="Información relevante sobre su alimentación..."
@@ -62,6 +65,18 @@
       </form>
 
       <div id="babyResult"></div>
+    </section>
+
+    <section id="mainMenu" class="registration" hidden>
+      <h2>¡Hola! 🍼</h2>
+      <p>¿Qué deseas consultar?</p>
+
+      <div class="menuOptions">
+        <button type="button">🍓 Recetas</button>
+        <button type="button">🥣 Preparación de alimentos</button>
+        <button type="button">📊 Seguimiento alimentario</button>
+        <button type="button">🧠 Información nutricional</button>
+      </div>
     </section>
 
   </main>

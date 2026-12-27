@@ -2,6 +2,9 @@ const babyForm = document.getElementById("babyForm");
 const babyResult = document.getElementById("babyResult");
 const birthDateInput = document.getElementById("birthDate");
 
+const registration = document.getElementById("registration");
+const mainMenu = document.getElementById("mainMenu");
+
 // Evitar fechas futuras
 const today = new Date().toISOString().split("T")[0];
 birthDateInput.max = today;
@@ -56,4 +59,7 @@ babyForm.addEventListener("submit", function(event) {
     "Edad calculada: " + ageText + "\n" +
     "Alergias: " + allergies + "\n" +
     "Alimentación: " + feedingInfo;
+
+  registration.hidden = true;
+  mainMenu.hidden = false;
 });
