@@ -706,5 +706,69 @@ function renderFavorites() {
 // REGISTRO ALIMENTARIO
 // ======================================
 
-document.getElementById("trackingForm").addEventListener("submit", function(event) {
-  event.preventDefa
+event.preventDefault();
+
+  if (!babyProfile) {
+    alert("Primero debes registrar el perfil del bebé.");
+    return;
+  }
+
+  const food = document.getElementById("foodName").value.trim();
+  const date = document.getElementById("foodDate").value;
+  const texture = document.getElementById("foodTexture").value;
+  const observation = document.getElementById("foodObservation").value.trim();
+
+  if (!food || !date || !texture) {
+    alert("Completa los datos del registro alimentario.");
+    return;
+  }
+
+  trackingEntries.push({
+    id: Date.now(),
+    food,
+    date,
+    texture,
+    observation: observation || "Sin observaciones"
+  });
+
+  this.reset();
+  document.getElementById("foodDate").value = todayString;
+
+  renderTracking();
+  alert("¡Registro alimentario guardado! 💗");
+});
+
+
+function renderTracking() {
+  const list = document.getElementById("trackingList");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  if (trackingEntries.length === 0) {
+    list.textContent = "Todavía no hay registros alimentarios.";
+    return;
+  }
+
+  [...trackingEntries].reverse().forEach(entry => {
+    const card = document.createElement("article");
+    card.className = "info-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "🍽️ " + entry.food;
+
+    const date = document.createElement("p");
+    date.textContent = "Fecha: " + entry.date;
+
+    const texture = document.createElement("p");
+    texture.textContent = "Textura: " +
+      (textureNames[entry.texture] || entry.texture);
+
+    const observation = document.createElement("p");
+    observation.textContent = "Observación: " + entry.observation;
+
+    card.append(title, date, texture, observation);
+    list.appendChild(card);
+  });
+}
