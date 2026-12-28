@@ -14,6 +14,57 @@ let favorites = [];
 let trackingEntries = [];
 let availableIngredients = [];
 
+// ======================================
+// ALMACENAMIENTO PERMANENTE
+// ======================================
+
+const STORAGE_KEY = "nutribaby_data";
+
+function saveData() {
+  const data = {
+    babyProfile,
+    favorites,
+    trackingEntries,
+    availableIngredients
+  };
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (error) {
+    console.error("No se pudieron guardar los datos:", error);
+    alert("No se pudieron guardar los datos en este navegador.");
+  }
+}
+
+function loadData() {
+  try {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (!savedData) return;
+
+    const data = JSON.parse(savedData);
+
+    babyProfile = data.babyProfile || null;
+    favorites = Array.isArray(data.favorites) ? data.favorites : [];
+    trackingEntries = Array.isArray(data.trackingEntries)
+      ? data.trackingEntries
+      : [];
+    availableIngredients = Array.isArray(data.availableIngredients)
+      ? data.availableIngredients
+      : [];
+
+    if (babyProfile) {
+      document.getElementById("welcomeMessage").textContent =
+        `¡Hola! Bienvenido/a con ${babyProfile.name} 💗`;
+    }
+
+  } catch (error) {
+    console.error("Error al recuperar los datos:", error);
+  }
+}
+
+loadData();
+
 
 // ======================================
 // FUENTES EDUCATIVAS
@@ -324,6 +375,8 @@ profileForm.addEventListener("submit", function(event) {
     feedingInfo: feedingInfo || "Sin información adicional"
   };
 
+  saveData();
+
   document.getElementById("welcomeMessage").textContent =
     `¡Hola! Bienvenido/a con ${name} 💗`;
 
@@ -449,6 +502,8 @@ document.getElementById("ingredientForm").addEventListener("submit", function(ev
   }
 
   availableIngredients.push(ingredient);
+
+  saveData();
 
   input.value = "";
 
@@ -726,6 +781,8 @@ function toggleFavorite(recipe) {
     favorites.push(recipe.id);
   }
 
+  saveData();
+
   renderRecipes();
   renderFavorites();
 }
@@ -806,9 +863,11 @@ document.getElementById("trackingForm").addEventListener("submit", function(even
     babyProfile.texture = texture;
   }
 
+  saveData();
+
   this.reset();
 
-  document.getElement("foodDate").value =
+  document.getElementById("foodDate").value =
   todayString;
 
   renderTracking();
