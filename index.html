@@ -1,110 +1,246 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff4f2">
-
-  <title>NutriBaby</title>
-
-  <link rel="stylesheet" href="styles.css?v=2">
+  <meta name="theme-color" content="#ffd0df">
+  <title>NutriBaby 🍬</title>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
 
-  <header>
-    <h1>NutriBaby 🍼</h1>
-    <p>Alimentación infantil, organizada con cariño.</p>
-  </header>
+<header>
+  <h1>NutriBaby 🍼</h1>
+  <p>Un mundo dulce para aprender sobre alimentación infantil.</p>
+</header>
 
-  <main>
+<main>
 
-    <section class="welcome">
-      <h2>¡Bienvenidos!</h2>
-      <p>
-        Un espacio para organizar y comprender
-        la alimentación de tu bebé.
-      </p>
-    </section>
+  <!-- INICIO -->
+  <section id="home" class="page active">
+    <div class="welcome">
+      <h2>¡Bienvenidos a NutriBaby! ☁️</h2>
+      <p>Organiza, aprende y consulta información sobre alimentación infantil.</p>
+    </div>
 
-    <section class="registration" id="registration">
+    <h2 class="section-title">¿Qué deseas explorar?</h2>
 
-      <h2>Registra a tu bebé</h2>
-      <p>Completa la siguiente información.</p>
+    <div class="menu-grid">
+      <button class="menu-card pink" data-page="recipes">🍓<span>Recetas</span></button>
+      <button class="menu-card purple" data-page="preparation">🥣<span>Preparación</span></button>
+      <button class="menu-card mint" data-page="tracking">📊<span>Seguimiento</span></button>
+      <button class="menu-card yellow" data-page="nutrition">🧠<span>Nutrición</span></button>
+      <button class="menu-card blue" data-page="profile">👶<span>Perfil del bebé</span></button>
+      <button class="menu-card peach" data-page="alerts">🔔<span>Alertas</span></button>
+      <button class="menu-card lilac" data-page="favorites">⭐<span>Favoritos</span></button>
+      <button class="menu-card aqua" data-page="assistant">🤖<span>NutriBaby AI</span></button>
+    </div>
+  </section>
 
-      <form id="babyForm">
+  <!-- PERFIL -->
+  <section id="profile" class="page">
+    <h2>👶 Perfil del bebé</h2>
+    <p>Información de prueba para organizar el perfil.</p>
 
-        <label for="babyName">Nombre o apodo</label>
-        <input
-          type="text"
-          id="babyName"
-          placeholder="Ej. Mi pequeño"
-          required
-        >
+    <form id="profileForm" class="app-form">
+      <label for="babyName">Nombre o apodo</label>
+      <input id="babyName" type="text" placeholder="Ej. Mi pequeño">
 
-        <label for="birthDate">Fecha de nacimiento</label>
-        <input
-          type="date"
-          id="birthDate"
-          required
-        >
+      <label for="birthDate">Fecha de nacimiento</label>
+      <input id="birthDate" type="date">
 
-        <label for="allergies">Alergias conocidas</label>
-        <textarea
-          id="allergies"
-          placeholder="Escribe las alergias conocidas o indica ninguna conocida."
-        ></textarea>
+      <label for="allergies">Alergias conocidas</label>
+      <textarea id="allergies" placeholder="Información proporcionada por el cuidador"></textarea>
 
-        <label for="feedingInfo">
-          Información sobre su alimentación
-        </label>
+      <label for="feedingInfo">Información alimentaria</label>
+      <textarea id="feedingInfo" placeholder="Información relevante"></textarea>
 
-        <textarea
-          id="feedingInfo"
-          placeholder="Información relevante sobre su alimentación..."
-        ></textarea>
+      <button type="submit">Guardar perfil de prueba</button>
+    </form>
 
-        <button type="submit">Registrar bebé</button>
+    <div id="profileResult" class="info-card"></div>
+  </section>
 
-      </form>
+  <!-- RECETAS -->
+  <section id="recipes" class="page">
+    <h2>🍓 Recetario infantil</h2>
+    <p>Explora fichas de recetas que podrán incorporarse después de su revisión profesional.</p>
 
-      <div id="babyResult"></div>
+    <input id="recipeSearch" type="search" placeholder="Buscar una receta...">
 
-    </section>
+    <div id="recipeList" class="content-grid">
+      <article class="recipe-card">
+        <div class="recipe-emoji">🍐</div>
+        <h3>Ficha de ejemplo 01</h3>
+        <p>Espacio para una receta revisada y sus indicaciones.</p>
+        <button class="favorite-button" data-favorite="Ficha de ejemplo 01">☆ Guardar</button>
+      </article>
 
-    <section id="mainMenu" class="registration" hidden>
+      <article class="recipe-card">
+        <div class="recipe-emoji">🥕</div>
+        <h3>Ficha de ejemplo 02</h3>
+        <p>Espacio para ingredientes, preparación y textura.</p>
+        <button class="favorite-button" data-favorite="Ficha de ejemplo 02">☆ Guardar</button>
+      </article>
 
-      <h2>¡Hola! 🍼</h2>
-      <p>¿Qué deseas consultar?</p>
+      <article class="recipe-card">
+        <div class="recipe-emoji">🍌</div>
+        <h3>Ficha de ejemplo 03</h3>
+        <p>Espacio para información nutricional estimada.</p>
+        <button class="favorite-button" data-favorite="Ficha de ejemplo 03">☆ Guardar</button>
+      </article>
+    </div>
 
-      <div class="menuOptions">
+    <p class="notice">Las fichas son demostrativas. No son recetas listas para ofrecer a un bebé.</p>
+  </section>
 
-        <button type="button">🍓 Recetas</button>
+  <!-- PREPARACIÓN -->
+  <section id="preparation" class="page">
+    <h2>🥣 Preparación de alimentos</h2>
+    <p>Una biblioteca de aprendizaje para cuidadores.</p>
 
-        <button type="button">
-          🥣 Preparación de alimentos
-        </button>
+    <div class="info-card">
+      <h3>🧼 Higiene</h3>
+      <p>Información sobre limpieza de manos, utensilios y superficies.</p>
+    </div>
 
-        <button type="button">
-          📊 Seguimiento alimentario
-        </button>
+    <div class="info-card">
+      <h3>❄️ Conservación</h3>
+      <p>Guías sobre refrigeración, almacenamiento y manipulación segura.</p>
+    </div>
 
-        <button type="button">
-          🧠 Información nutricional
-        </button>
+    <div class="info-card">
+      <h3>🥄 Texturas</h3>
+      <p>Material educativo sobre consistencias y formas seguras de ofrecer alimentos.</p>
+    </div>
 
-      </div>
+    <div class="info-card">
+      <h3>⚠️ Prevención de atragantamiento</h3>
+      <p>Información preventiva que deberá revisarse con fuentes pediátricas confiables.</p>
+    </div>
+  </section>
 
-    </section>
+  <!-- SEGUIMIENTO -->
+  <section id="tracking" class="page">
+    <h2>📊 Diario alimentario</h2>
+    <p>Registra observaciones de prueba.</p>
 
-  </main>
+    <form id="trackingForm" class="app-form">
+      <label for="foodName">Alimento o comida</label>
+      <input id="foodName" type="text" placeholder="Nombre del alimento" required>
 
-  <footer>
-    <p>NutriBaby © 2026</p>
-  </footer>
+      <label for="foodDate">Fecha</label>
+      <input id="foodDate" type="date" required>
 
-  <script src="script.js?v=2"></script>
+      <label for="foodObservation">Observaciones del cuidador</label>
+      <textarea id="foodObservation" placeholder="Escribe una observación..."></textarea>
+
+      <button type="submit">Añadir al diario</button>
+    </form>
+
+    <h3>Historial de prueba</h3>
+    <div id="trackingList" class="info-card">
+      Todavía no hay registros.
+    </div>
+  </section>
+
+  <!-- NUTRICIÓN -->
+  <section id="nutrition" class="page">
+    <h2>🧠 Biblioteca nutricional</h2>
+    <p>Aprende conceptos básicos de nutrición infantil.</p>
+
+    <div class="info-card">
+      <h3>🥚 Proteínas</h3>
+      <p>Participan en el crecimiento y mantenimiento de tejidos.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🍞 Carbohidratos</h3>
+      <p>Son una fuente importante de energía para el organismo.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🥑 Grasas</h3>
+      <p>Intervienen en funciones celulares y en el desarrollo.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🍊 Vitaminas y minerales</h3>
+      <p>Son nutrientes necesarios para diferentes funciones del cuerpo.</p>
+    </div>
+
+    <p class="notice">Contenido educativo general. Las necesidades nutricionales dependen de cada bebé y deben valorarse con profesionales.</p>
+  </section>
+
+  <!-- ALERTAS -->
+  <section id="alerts" class="page">
+    <h2>🔔 Centro de seguridad</h2>
+
+    <div class="info-card">
+      <h3>⚠️ Alergias</h3>
+      <p>Las alergias conocidas deben ser verificadas por el cuidador y el profesional de salud. Una alerta de la aplicación nunca garantiza que un alimento sea seguro.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🫧 Atragantamiento</h3>
+      <p>Consulta las recomendaciones pediátricas sobre preparación, textura y supervisión durante las comidas.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🧼 Higiene y conservación</h3>
+      <p>Revisa las indicaciones de manipulación y almacenamiento seguro de alimentos.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🏥 Atención profesional</h3>
+      <p>Ante una reacción grave o dificultad para respirar, busca atención de emergencia inmediatamente.</p>
+    </div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section id="favorites" class="page">
+    <h2>⭐ Mis favoritos</h2>
+    <p>Aquí aparecerán las fichas que marques como favoritas.</p>
+    <div id="favoriteList" class="info-card">
+      Todavía no tienes favoritos.
+    </div>
+  </section>
+
+  <!-- ASISTENTE -->
+  <section id="assistant" class="page">
+    <h2>🤖 NutriBaby AI</h2>
+
+    <div class="assistant-card">
+      <div class="assistant-icon">☁️</div>
+      <h3>¡Hola! Soy NutriBaby AI</h3>
+      <p>Este espacio estará destinado a un asistente educativo para ayudar a organizar información sobre alimentación infantil.</p>
+      <p><strong>Estado:</strong> Prototipo. La inteligencia artificial todavía no está conectada.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>¿Qué podrá hacer?</h3>
+      <ul>
+        <li>Ayudar a organizar registros alimentarios.</li>
+        <li>Explicar conceptos nutricionales.</li>
+        <li>Orientar sobre el uso de las secciones de la aplicación.</li>
+        <li>Mostrar cuándo es necesario consultar a un profesional.</li>
+      </ul>
+      <p>No diagnosticará, prescribirá ni sustituirá la atención pediátrica.</p>
+    </div>
+  </section>
+
+  <button id="backHome" class="back-button" type="button" hidden>
+    ← Volver al menú principal
+  </button>
+
+</main>
+
+<footer>
+  <p>NutriBaby © 2026 · Un espacio para aprender y organizar.</p>
+</footer>
+
+<script src="script.js?v=3"></script>
 
 </body>
 </html>

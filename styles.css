@@ -6,44 +6,31 @@
 
 html {
   width: 100%;
-  min-width: 0;
   overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  width: 100%;
-  min-width: 0;
   font-family: 'Nunito', sans-serif;
   font-size: 17px;
   color: #66536e;
   background:
-    radial-gradient(circle at 10% 15%, #fff0f7 0, transparent 25%),
-    radial-gradient(circle at 90% 40%, #eff5ff 0, transparent 25%),
+    radial-gradient(circle at 10% 15%, #fff0f7, transparent 25%),
+    radial-gradient(circle at 90% 40%, #eff5ff, transparent 25%),
     #fffaf5;
 }
 
-/* ENCABEZADO */
-
 header {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  padding: 35px 16px;
+  padding: 30px 16px;
   text-align: center;
-  background: linear-gradient(
-    120deg,
-    #ffb9d2,
-    #d8c1ff,
-    #aee4ff
-  );
-  border-radius: 0 0 35px 35px;
+  background: linear-gradient(120deg, #ffb9d2, #d8c1ff, #aee4ff);
+  border-radius: 0 0 32px 32px;
   box-shadow: 0 7px 20px #e9d4ef;
 }
 
 header h1 {
-  margin: 0 0 8px;
-  color: #fff;
+  margin: 0 0 5px;
+  color: white;
   font-family: 'Baloo 2', cursive;
   font-size: 43px;
   font-weight: 800;
@@ -53,217 +40,258 @@ header h1 {
 header p {
   margin: 0;
   color: #735b83;
-  font-size: 16px;
   font-weight: 800;
 }
-
-/* CONTENIDO */
 
 main {
   width: 100%;
-  max-width: 700px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 12px;
+  padding: 13px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
 }
 
 .welcome,
-.registration {
-  width: 100%;
-  min-width: 0;
-  margin-top: 20px;
-  padding: 24px 20px;
-  background: #ffffff;
+.info-card,
+.recipe-card,
+.assistant-card {
+  margin-top: 16px;
+  padding: 22px;
+  background: white;
   border: 2px solid #f6e5f4;
-  border-radius: 27px;
-  box-shadow: 0 7px 18px #eaddec;
+  border-radius: 24px;
+  box-shadow: 0 6px 16px #eaddec;
 }
 
-/* TÍTULOS */
+.welcome {
+  background: linear-gradient(135deg, #fff0f7, #f0eaff, #eaf8ff);
+}
+
+h2,
+h3 {
+  font-family: 'Baloo 2', cursive;
+  line-height: 1.3;
+}
 
 h2 {
   color: #bd83b9;
-  font-family: 'Baloo 2', cursive;
   font-size: 29px;
-  font-weight: 800;
-  line-height: 1.3;
+}
+
+h3 {
+  color: #a875a9;
+  font-size: 22px;
 }
 
 p {
   line-height: 1.7;
 }
 
-/* FORMULARIO */
+.section-title {
+  margin-top: 25px;
+}
 
-.registration form {
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.menu-card {
+  display: flex;
+  min-height: 115px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  border: none;
+  border-radius: 23px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 34px;
+  box-shadow: 0 5px 0 #e5d2e8;
+}
+
+.menu-card span {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.pink {
+  background: #ffd0df;
+  color: #945c79;
+}
+
+.purple {
+  background: #d9caff;
+  color: #725d9a;
+}
+
+.mint {
+  background: #bfe9dc;
+  color: #527f70;
+}
+
+.yellow {
+  background: #ffe6a9;
+  color: #987644;
+}
+
+.blue {
+  background: #c5eaff;
+  color: #527c9c;
+}
+
+.peach {
+  background: #ffcdb8;
+  color: #9a6956;
+}
+
+.lilac {
+  background: #e9d7ff;
+  color: #82649e;
+}
+
+.aqua {
+  background: #bcece9;
+  color: #4c8580;
+}
+
+.app-form {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  gap: 13px;
+  gap: 12px;
+  margin-top: 18px;
 }
 
 label {
-  display: block;
-  width: 100%;
-  color: #856a91;
-  font-size: 16px;
   font-weight: 800;
+  color: #856a91;
 }
 
 input,
 textarea {
-  display: block;
   width: 100%;
   min-width: 0;
   padding: 15px;
   border: 2px solid #f1d9ed;
-  border-radius: 17px;
+  border-radius: 15px;
   background: #fff9fd;
   color: #66536e;
   font-family: 'Nunito', sans-serif;
   font-size: 17px;
-  outline: none;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
 }
 
 input:focus,
 textarea:focus {
+  outline: none;
   border-color: #d5b5f5;
   box-shadow: 0 0 0 4px #f5edff;
 }
 
-textarea {
-  min-height: 100px;
-  resize: vertical;
+button {
+  cursor: pointer;
+  font-family: 'Baloo 2', cursive;
 }
 
-/* BOTONES */
-
-button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 12px;
+.app-form button,
+.favorite-button,
+.back-button {
+  padding: 14px 18px;
   border: none;
-  border-radius: 20px;
+  border-radius: 17px;
   background: linear-gradient(120deg, #ffafd0, #d9baff);
   color: #72547c;
-  font-family: 'Baloo 2', cursive;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  box-shadow: 0 5px 0 #e5c5eb;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 0 #e5c5eb;
 }
 
-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #e5c5eb;
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 15px;
 }
 
-/* MENÚ PRINCIPAL */
-
-.menuOptions {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
+.recipe-card {
+  margin: 0;
 }
 
-.menuOptions button {
-  min-height: 75px;
-  margin-top: 5px;
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: 22px;
+.recipe-emoji {
+  font-size: 42px;
 }
 
-/* Cada sección tiene su propio color */
-
-.menuOptions button:nth-child(1) {
-  background: #ffd0df;
-  box-shadow: 0 5px 0 #efb5ca;
-  color: #945c79;
+.favorite-button {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 16px;
 }
 
-.menuOptions button:nth-child(2) {
-  background: #d9caff;
-  box-shadow: 0 5px 0 #c2adf1;
-  color: #725d9a;
+.notice {
+  padding: 13px;
+  margin-top: 18px;
+  border-radius: 14px;
+  background: #fff2d7;
+  color: #846c45;
+  font-size: 14px;
 }
 
-.menuOptions button:nth-child(3) {
-  background: #bfe9dc;
-  box-shadow: 0 5px 0 #a1d7c5;
-  color: #527f70;
+.assistant-card {
+  text-align: center;
+  background: linear-gradient(135deg, #fce9f4, #eee8ff, #e8f7ff);
 }
 
-.menuOptions button:nth-child(4) {
-  background: #ffe6a9;
-  box-shadow: 0 5px 0 #f1d18c;
-  color: #987644;
+.assistant-icon {
+  font-size: 55px;
 }
 
-/* RESULTADO DEL REGISTRO */
-
-#babyResult {
+.back-button {
   width: 100%;
   margin-top: 20px;
-  line-height: 1.8;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
 }
 
-/* PIE DE PÁGINA */
-
 footer {
-  padding: 22px;
+  padding: 20px;
   text-align: center;
   color: #ad91b2;
   font-size: 14px;
   font-weight: 700;
 }
 
-/* OCULTAR ELEMENTOS */
-
 [hidden] {
   display: none !important;
 }
 
-/* VERSIÓN PARA CELULARES */
-
-@media (max-width: 600px) {
-  body {
-    font-size: 18px;
-  }
-
-  header {
-    padding: 30px 14px;
-  }
-
+@media (max-width: 420px) {
   header h1 {
-    font-size: 42px;
+    font-size: 38px;
   }
 
   main {
-    max-width: none;
     padding: 10px;
   }
 
   .welcome,
-  .registration {
-    margin-top: 15px;
-    padding: 23px 18px;
-  }
-
-  h2 {
-    font-size: 29px;
-  }
-
-  input,
-  textarea {
-    font-size: 17px;
-    padding: 16px;
-  }
-
-  button {
-    font-size: 19px;
+  .info-card,
+  .assistant-card {
     padding: 18px;
+  }
+
+  .menu-card {
+    min-height: 105px;
   }
 }
