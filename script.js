@@ -1,3 +1,10 @@
+"use strict";
+
+// ======================================
+// NUTRIBABY - SCRIPT PRINCIPAL
+// ======================================
+
+// ELEMENTOS PRINCIPALES
 const profileForm = document.getElementById("profileForm");
 const backHome = document.getElementById("backHome");
 
@@ -7,8 +14,9 @@ let favorites = [];
 let trackingEntries = [];
 let availableIngredients = [];
 
+
 // ======================================
-// FUENTES Y FICHAS EDUCATIVAS
+// FUENTES EDUCATIVAS
 // ======================================
 
 const sources = {
@@ -26,7 +34,11 @@ const sources = {
   }
 };
 
-// Son fichas educativas, NO recetas clínicamente aprobadas.
+
+// ======================================
+// FICHAS EDUCATIVAS
+// ======================================
+
 const educationalCards = [
   {
     id: "guide-1",
@@ -63,10 +75,15 @@ const educationalCards = [
   }
 ];
 
-// Catálogo de recetas reales.
-// Se incorporarán fichas documentadas y revisadas.
-// No inventar ingredientes, instrucciones ni alérgenos.
+
+// Catálogo pendiente de revisión profesional.
+// No se presentan recetas como clínicamente aprobadas.
 const recipes = [];
+
+
+// ======================================
+// TEXTURAS Y FECHA
+// ======================================
 
 const textureNames = {
   papillas: "Papillas y purés",
@@ -110,9 +127,17 @@ function showPage(pageId) {
     renderRecipes();
   }
 
-  if (pageId === "profilePage") renderProfile();
-  if (pageId === "trackingPage") renderTracking();
-  if (pageId === "favoritesPage") renderFavorites();
+  if (pageId === "profilePage") {
+    renderProfile();
+  }
+
+  if (pageId === "trackingPage") {
+    renderTracking();
+  }
+
+  if (pageId === "favoritesPage") {
+    renderFavorites();
+  }
 }
 
 
@@ -127,7 +152,9 @@ function calculateAge(dateString) {
   let years = now.getFullYear() - birth.getFullYear();
   let months = now.getMonth() - birth.getMonth();
 
-  if (now.getDate() < birth.getDate()) months--;
+  if (now.getDate() < birth.getDate()) {
+    months--;
+  }
 
   if (months < 0) {
     years--;
@@ -173,9 +200,6 @@ function escapeHTML(value) {
 // ALERGIAS
 // ======================================
 
-// null significa que no se conoce el estado.
-// [] significa que el cuidador declaró que no conoce alergias.
-
 function getAllergies() {
   if (!babyProfile) return null;
 
@@ -207,8 +231,9 @@ function getAllergies() {
 }
 
 
-// Equivalencias básicas para mejorar la búsqueda.
-// No sustituyen una revisión completa de ingredientes.
+// Equivalencias básicas.
+// No sustituyen una evaluación médica ni garantizan
+// la detección de todos los alérgenos y derivados.
 
 const allergenAliases = {
   leche: ["leche", "lacteos", "caseina", "suero de leche"],
@@ -242,7 +267,6 @@ function expandAllergen(allergen) {
 function hasRegisteredAllergen(recipe) {
   const allergies = getAllergies();
 
-  // Si no se conoce el estado de alergias, no recomendar recetas.
   if (allergies === null) return true;
 
   const recipeTerms = [
@@ -265,7 +289,7 @@ function hasRegisteredAllergen(recipe) {
 
 
 // ======================================
-// PERFIL
+// REGISTRO DEL PERFIL
 // ======================================
 
 profileForm.addEventListener("submit", function(event) {
@@ -284,16 +308,19 @@ profileForm.addEventListener("submit", function(event) {
 
   const parsedDate = new Date(birthDate + "T00:00:00");
 
-  if (Number.isNaN(parsedDate.getTime()) || birthDate > todayString) {
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    birthDate > todayString
+  ) {
     alert("Introduce una fecha de nacimiento válida.");
     return;
   }
 
   babyProfile = {
-    name,
-    birthDate,
+    name: name,
+    birthDate: birthDate,
     allergies: allergies || "No especificadas",
-    texture,
+    texture: texture,
     feedingInfo: feedingInfo || "Sin información adicional"
   };
 
@@ -306,17 +333,26 @@ profileForm.addEventListener("submit", function(event) {
   if (editingProfile) {
     editingProfile = false;
 
-    document.getElementById("formTitle").textContent = "Perfil del bebé 💗";
-    document.getElementById("profileSubmitButton").textContent = "Registrar bebé ♡";
+    document.getElementById("formTitle").textContent =
+      "Perfil del bebé 💗";
+
+    document.getElementById("profileSubmitButton").textContent =
+      "Registrar bebé ♡";
 
     alert("¡Perfil actualizado correctamente! 💗");
+
     showPage("profilePage");
   } else {
     alert("¡Perfil registrado correctamente! 🍼");
+
     showPage("homePage");
   }
 });
 
+
+// ======================================
+// MOSTRAR PERFIL
+// ======================================
 
 function renderProfile() {
   const savedProfile = document.getElementById("savedProfile");
@@ -338,6 +374,10 @@ function renderProfile() {
 }
 
 
+// ======================================
+// EDITAR PERFIL
+// ======================================
+
 document.getElementById("editProfileButton").addEventListener("click", function() {
   if (!babyProfile) return;
 
@@ -347,24 +387,30 @@ document.getElementById("editProfileButton").addEventListener("click", function(
   document.getElementById("birthDate").value = babyProfile.birthDate;
 
   document.getElementById("allergies").value =
-    babyProfile.allergies === "No especificadas" ? "" : babyProfile.allergies;
+    babyProfile.allergies === "No especificadas"
+      ? ""
+      : babyProfile.allergies;
 
-  document.getElementById("feedingTexture").value = babyProfile.texture || "";
+  document.getElementById("feedingTexture").value =
+    babyProfile.texture || "";
 
   document.getElementById("feedingInfo").value =
     babyProfile.feedingInfo === "Sin información adicional"
       ? ""
       : babyProfile.feedingInfo;
 
-  document.getElementById("formTitle").textContent = "Editar perfil ✏️";
-  document.getElementById("profileSubmitButton").textContent = "Guardar cambios ♡";
+  document.getElementById("formTitle").textContent =
+    "Editar perfil ✏️";
+
+  document.getElementById("profileSubmitButton").textContent =
+    "Guardar cambios ♡";
 
   showPage("registrationPage");
 });
 
 
 // ======================================
-// MENÚ
+// MENÚ PRINCIPAL
 // ======================================
 
 document.querySelectorAll(".menu-card").forEach(button => {
@@ -410,7 +456,6 @@ document.getElementById("ingredientForm").addEventListener("submit", function(ev
   renderRecipes();
 });
 
-
 function renderIngredients() {
   const list = document.getElementById("ingredientList");
 
@@ -444,7 +489,6 @@ function renderIngredients() {
   });
 }
 
-
 document.getElementById("clearIngredients").addEventListener("click", function() {
   availableIngredients = [];
   renderIngredients();
@@ -467,7 +511,6 @@ function hasAllIngredients(recipe) {
 function getEligibleRecipes() {
   if (!babyProfile || !babyProfile.texture) return [];
 
-  // No mostrar recetas si el estado de alergias es desconocido.
   if (getAllergies() === null) return [];
 
   return recipes.filter(recipe => {
@@ -482,15 +525,15 @@ function getEligibleRecipes() {
 
 
 // ======================================
-// BUSCADOR
+// BUSCADOR Y FICHAS EDUCATIVAS
 // ======================================
 
 document.getElementById("recipeSearch").addEventListener("input", renderRecipes);
 
-
 function renderRecipes() {
   const results = document.getElementById("recipeResults");
   const info = document.getElementById("recipeFilterInfo");
+
   const search = normalizeText(
     document.getElementById("recipeSearch").value
   );
@@ -504,13 +547,14 @@ function renderRecipes() {
   }
 
   info.textContent =
-    `Textura registrada: ${textureNames[babyProfile.texture]}. ` +
+    `Textura registrada: ${textureNames[babyProfile.texture] || "No especificada"}. ` +
     `Ingredientes disponibles: ${availableIngredients.length}.`;
 
-  // Fichas educativas basadas en las fuentes oficiales.
   const guides = educationalCards.filter(card => {
     const searchable = normalizeText(
-      card.name + " " + card.description + " " + card.recommendation
+      card.name + " " +
+      card.description + " " +
+      card.recommendation
     );
 
     return (
@@ -545,7 +589,8 @@ function renderRecipes() {
     sourceLink.textContent = "Consultar fuente oficial ↗";
 
     const status = document.createElement("p");
-    status.textContent = "Ficha educativa informativa; no es una receta aprobada.";
+    status.textContent =
+      "Ficha educativa informativa; no es una receta aprobada.";
 
     article.append(
       emoji,
@@ -559,7 +604,7 @@ function renderRecipes() {
     results.appendChild(article);
   });
 
-  // Recetas completas, cuando existan fichas aprobadas.
+  // Recetas completas, si se incorporan fichas revisadas.
   if (availableIngredients.length > 0 && getAllergies() !== null) {
     const eligible = getEligibleRecipes().filter(recipe => {
       const searchable = normalizeText(
@@ -585,7 +630,10 @@ function renderRecipes() {
       detailButton.type = "button";
       detailButton.className = "detail-button";
       detailButton.textContent = "Ver preparación";
-      detailButton.addEventListener("click", () => showRecipeDetail(recipe));
+
+      detailButton.addEventListener("click", () => {
+        showRecipeDetail(recipe);
+      });
 
       const favoriteButton = document.createElement("button");
       favoriteButton.type = "button";
@@ -595,7 +643,9 @@ function renderRecipes() {
         ? "♥ En favoritos"
         : "♡ Añadir a favoritos";
 
-      favoriteButton.addEventListener("click", () => toggleFavorite(recipe));
+      favoriteButton.addEventListener("click", () => {
+        toggleFavorite(recipe);
+      });
 
       card.append(title, description, detailButton, favoriteButton);
       results.appendChild(card);
@@ -604,22 +654,28 @@ function renderRecipes() {
 
   if (getAllergies() === null) {
     const warning = document.createElement("p");
+
     warning.textContent =
       "Para habilitar el filtro de recetas, completa el apartado de alergias. Si no conoces ninguna, indícalo expresamente.";
+
     results.appendChild(warning);
   }
 
   if (availableIngredients.length === 0) {
     const message = document.createElement("p");
+
     message.textContent =
       "Agrega los ingredientes que tienes en casa para buscar coincidencias.";
+
     results.appendChild(message);
   }
 
   if (recipes.length === 0) {
     const message = document.createElement("p");
+
     message.textContent =
       "El catálogo de recetas completas está en preparación. Por ahora puedes consultar las fichas educativas y sus fuentes oficiales.";
+
     results.appendChild(message);
   }
 }
@@ -637,13 +693,13 @@ function showRecipeDetail(recipe) {
   detail.innerHTML = `
     <h3>${escapeHTML(recipe.emoji)} ${escapeHTML(recipe.name)}</h3>
     <p>${escapeHTML(recipe.description)}</p>
-    <p><strong>Textura:</strong> ${escapeHTML(textureNames[recipe.texture])}</p>
-    <p><strong>Ingredientes:</strong> ${recipe.ingredients.map(escapeHTML).join(", ")}</p>
-    <p><strong>Preparación:</strong> ${recipe.instructions.map(escapeHTML).join("<br>")}</p>
-    <p><strong>Alérgenos declarados:</strong> ${recipe.allergens.map(escapeHTML).join(", ") || "No indicados"}</p>
+    <p><strong>Textura:</strong> ${escapeHTML(textureNames[recipe.texture] || "No especificada")}</p>
+    <p><strong>Ingredientes:</strong> ${(recipe.ingredients || []).map(escapeHTML).join(", ")}</p>
+    <p><strong>Preparación:</strong> ${(recipe.instructions || []).map(escapeHTML).join("<br>")}</p>
+    <p><strong>Alérgenos declarados:</strong> ${(recipe.allergens || []).map(escapeHTML).join(", ") || "No indicados"}</p>
     <p><strong>Información nutricional:</strong> ${escapeHTML(recipe.nutrition || "No disponible")}</p>
     <p><strong>Fuente:</strong> ${escapeHTML(recipe.sourceName || "Pendiente")}</p>
-    <p><strong>Estado:</strong> Ficha aprobada.</p>
+    <p><strong>Estado:</strong> Ficha pendiente de revisión profesional.</p>
     <button type="button" id="closeRecipeDetail" class="secondary-button">Cerrar ficha</button>
   `;
 
@@ -652,7 +708,10 @@ function showRecipeDetail(recipe) {
     detail.innerHTML = "";
   });
 
-  detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  detail.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 
@@ -671,7 +730,6 @@ function toggleFavorite(recipe) {
   renderFavorites();
 }
 
-
 function renderFavorites() {
   const favoriteList = document.getElementById("favoriteList");
 
@@ -689,14 +747,15 @@ function renderFavorites() {
 
     const card = document.createElement("article");
     card.className = "info-card";
-
-    const title = document.createElement("h3");
-    title.textContent = recipe.emoji + " " + recipe.name;
+    
+    const tittle = document.createElement("h3");
+    tittle.textContent = recipe.emoji + " " +
+    recipe.name;
 
     const status = document.createElement("p");
-    status.textContent = "Ficha aprobada.";
+    status.textContent = "Ficha pendiente de revisión profesional.";
 
-    card.append(title, status);
+    card.append(tittle, status);
     favoriteList.appendChild(card);
   });
 }
@@ -706,7 +765,8 @@ function renderFavorites() {
 // REGISTRO ALIMENTARIO
 // ======================================
 
-event.preventDefault();
+document.getElementById("trackingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
   if (!babyProfile) {
     alert("Primero debes registrar el perfil del bebé.");
@@ -715,34 +775,56 @@ event.preventDefault();
 
   const food = document.getElementById("foodName").value.trim();
   const date = document.getElementById("foodDate").value;
-  const texture = document.getElementById("foodTexture").value;
-  const observation = document.getElementById("foodObservation").value.trim();
 
-  if (!food || !date || !texture) {
-    alert("Completa los datos del registro alimentario.");
+  // IMPORTANTE: el ID correcto del HTML es trackingTexture.
+  const texture = document.getElementById("trackingTexture").value;
+
+  const observation =
+    document.getElementById("foodObservation").value.trim();
+
+  if (!food || !date) {
+    alert("Completa el alimento y la fecha.");
+    return;
+  }
+
+  if (date > todayString) {
+    alert("La fecha no puede ser futura.");
     return;
   }
 
   trackingEntries.push({
     id: Date.now(),
-    food,
-    date,
-    texture,
+    food: food,
+    date: date,
+    texture: texture,
     observation: observation || "Sin observaciones"
   });
 
+  // Actualizar la textura registrada en el perfil,
+  // si el cuidador seleccionó una.
+  if (texture) {
+    babyProfile.texture = texture;
+  }
+
   this.reset();
-  document.getElementById("foodDate").value = todayString;
+
+  document.getElement("foodDate").value =
+  todayString;
 
   renderTracking();
-  alert("¡Registro alimentario guardado! 💗");
+  renderProfile();
+  renderRecipes();
+
+  alert("¡Registro alimentario guardado!");
 });
 
 
+// ======================================
+// MOSTRAR REGISTROS ALIMENTARIOS
+// ======================================
+
 function renderTracking() {
   const list = document.getElementById("trackingList");
-
-  if (!list) return;
 
   list.innerHTML = "";
 
@@ -763,12 +845,25 @@ function renderTracking() {
 
     const texture = document.createElement("p");
     texture.textContent = "Textura: " +
-      (textureNames[entry.texture] || entry.texture);
-
-    const observation = document.createElement("p");
-    observation.textContent = "Observación: " + entry.observation;
+      (textureNames[entry.texture] || "No especificada");
+      const observation = document.createElement("p");
+    observation.textContent =
+      "Observaciones: " + entry.observation;
 
     card.append(title, date, texture, observation);
     list.appendChild(card);
   });
 }
+
+
+// ======================================
+// INICIALIZACIÓN
+// ======================================
+
+renderProfile();
+renderIngredients();
+renderRecipes();
+renderTracking();
+renderFavorites();
+
+console.log("NutriBaby se ha iniciado correctamente.");
