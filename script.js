@@ -1,13 +1,13 @@
-const registrationPage = document.getElementById("registrationPage");
-const homePage = document.getElementById("homePage");
 const profileForm = document.getElementById("profileForm");
 const backHome = document.getElementById("backHome");
 
 let babyProfile = null;
+let editingProfile = false;
 let favorites = [];
 let trackingEntries = [];
 
 const today = new Date();
+
 const todayString = [
   today.getFullYear(),
   String(today.getMonth() + 1).padStart(2, "0"),
@@ -19,7 +19,7 @@ document.getElementById("foodDate").max = todayString;
 document.getElementById("foodDate").value = todayString;
 
 
-// CAMBIAR DE PANTALLA
+// NAVEGACIÓN
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -32,11 +32,39 @@ function showPage(pageId) {
     selectedPage.classList.add("active");
   }
 
-  backHome.hidden = pageId === "registrationPage" || pageId === "homePage";
+  backHome.hidden =
+    pageId === "registrationPage" || pageId === "homePage";
 }
 
 
-// REGISTRO INICIAL DEL BEBÉ
+// CALCULAR EDAD
+
+function calculateAge(dateString) {
+  const birth = new Date(dateString + "T00:00:00");
+  const now = new Date();
+
+  let years = now.getFullYear() - birth.getFullYear();
+  let months = now.getMonth() - birth.getMonth();
+  let days = now.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  if (years > 0) {
+    return `${years} año(s) y ${months} mes(es)`;
+  }
+
+  return `${months} mes(es)`;
+}
+
+
+// REGISTRAR O ACTUALIZAR PERFIL
 
 profileForm.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -65,14 +93,22 @@ profileForm.addEventListener("submit", function(event) {
     feedingInfo: feedingInfo || "Sin información adicional"
   };
 
-  const welcomeMessage = document.getElementById("welcomeMessage");
-  welcomeMessage.textContent = `¡Hola! Bienvenido/a con ${name} 💗`;
+  document.getElementById("welcomeMessage").textContent =
+    `¡Hola! Bienvenido/a con ${name} 💗`;
 
   renderProfile();
 
-  alert("¡Perfil registrado correctamente! 🍼");
+  if (editingProfile) {
+    editingProfile = false;
+    document.getElementById("formTitle").textContent = "Perfil del bebé 💗";
+    document.getElementById("profileSubmitButton").textContent = "Registrar bebé ♡";
 
-  showPage("homePage");
+    alert("¡Perfil actualizado correctamente! 💗");
+    showPage("profilePage");
+  } else {
+    alert("¡Perfil registrado correctamente! 🍼");
+    showPage("homePage");
+  }
 });
 
 
@@ -86,13 +122,37 @@ function renderProfile() {
     return;
   }
 
+  const age = calculateAge(babyProfile.birthDate);
+
   savedProfile.innerHTML = `
     <h3>🧸 ${escapeHTML(babyProfile.name)}</h3>
     <p><strong>Fecha de nacimiento:</strong> ${escapeHTML(babyProfile.birthDate)}</p>
+    <p><strong>Edad calculada:</strong> ${escapeHTML(age)}</p>
     <p><strong>Alergias:</strong> ${escapeHTML(babyProfile.allergies)}</p>
     <p><strong>Información alimentaria:</strong> ${escapeHTML(babyProfile.feedingInfo)}</p>
   `;
 }
+
+
+// EDITAR PERFIL
+
+document.getElementById("editProfileButton").addEventListener("click", function() {
+  if (!babyProfile) return;
+
+  editingProfile = true;
+
+  document.getElementById("babyName").value = babyProfile.name;
+  document.getElementById("birthDate").value = babyProfile.birthDate;
+  document.getElementById("allergies").value =
+    babyProfile.allergies === "No especificadas" ? "" : babyProfile.allergies;
+  document.getElementById("feedingInfo").value =
+    babyProfile.feedingInfo === "Sin información adicional" ? "" : babyProfile.feedingInfo;
+
+  document.getElementById("formTitle").textContent = "Editar perfil ✏️";
+  document.getElementById("profileSubmitButton").textContent = "Guardar cambios ♡";
+
+  showPage("registrationPage");
+});
 
 
 // PROTEGER TEXTO INSERTADO EN HTML
@@ -116,8 +176,7 @@ function escapeHTML(value) {
 
 document.querySelectorAll(".menu-card").forEach(button => {
   button.addEventListener("click", function() {
-    const pageId = this.dataset.page;
-    showPage(pageId);
+    showPage(this.dataset.page);
   });
 });
 
@@ -128,9 +187,7 @@ backHome.addEventListener("click", function() {
 
 // BUSCADOR DE RECETAS
 
-const recipeSearch = document.getElementById("recipeSearch");
-
-recipeSearch.addEventListener("input", function() {
+document.getElementById("recipeSearch").addEventListener("input", function() {
   const searchText = this.value.toLowerCase();
 
   document.querySelectorAll(".recipe-card").forEach(card => {
@@ -186,9 +243,7 @@ function renderFavorites() {
 
 // REGISTRO ALIMENTARIO
 
-const trackingForm = document.getElementById("trackingForm");
-
-trackingForm.addEventListener("submit", function(event) {
+document.getElementById("trackingForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
   const foodName = document.getElementById("foodName").value.trim();
@@ -213,7 +268,7 @@ trackingForm.addEventListener("submit", function(event) {
 
   renderTracking();
 
-  trackingForm.reset();
+  this.reset();
   document.getElementById("foodDate").value = todayString;
 });
 
@@ -246,6 +301,6 @@ function renderTracking() {
 }
 
 
-// INICIO: SIEMPRE MOSTRAR EL REGISTRO
+// INICIO
 
 showPage("registrationPage");
