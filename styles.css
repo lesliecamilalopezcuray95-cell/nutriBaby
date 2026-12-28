@@ -1,7 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap');
 
-/* CONFIGURACIÓN GENERAL */
-
 * {
   box-sizing: border-box;
 }
@@ -15,7 +13,6 @@ html {
 body {
   margin: 0;
   width: 100%;
-  min-width: 0;
   font-family: 'Nunito', sans-serif;
   font-size: 17px;
   color: #66536e;
@@ -25,18 +22,11 @@ body {
     #fffaf5;
 }
 
-/* ENCABEZADO */
-
 header {
   width: 100%;
   padding: 32px 16px;
   text-align: center;
-  background: linear-gradient(
-    120deg,
-    #ffb9d2,
-    #d8c1ff,
-    #aee4ff
-  );
+  background: linear-gradient(120deg, #ffb9d2, #d8c1ff, #aee4ff);
   border-radius: 0 0 32px 32px;
   box-shadow: 0 7px 20px #e9d4ef;
 }
@@ -57,16 +47,12 @@ header p {
   line-height: 1.5;
 }
 
-/* CONTENIDO PRINCIPAL */
-
 main {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
   padding: 13px;
 }
-
-/* PANTALLAS */
 
 .page {
   display: none;
@@ -75,8 +61,6 @@ main {
 .page.active {
   display: block;
 }
-
-/* TARJETAS */
 
 .welcome,
 .info-card,
@@ -91,15 +75,13 @@ main {
 }
 
 .welcome {
-  background: linear-gradient(
-    135deg,
-    #fff0f7,
-    #f0eaff,
-    #eaf8ff
-  );
+  background: linear-gradient(135deg, #fff0f7, #f0eaff, #eaf8ff);
 }
 
-/* TÍTULOS */
+.big-emoji {
+  text-align: center;
+  font-size: 65px;
+}
 
 h2,
 h3 {
@@ -121,12 +103,6 @@ h3 {
 p {
   line-height: 1.7;
 }
-
-.section-title {
-  margin-top: 25px;
-}
-
-/* MENÚ PRINCIPAL */
 
 .menu-grid {
   display: grid;
@@ -155,47 +131,14 @@ p {
   font-weight: 800;
 }
 
-.pink {
-  background: #ffd0df;
-  color: #945c79;
-}
-
-.purple {
-  background: #d9caff;
-  color: #725d9a;
-}
-
-.mint {
-  background: #bfe9dc;
-  color: #527f70;
-}
-
-.yellow {
-  background: #ffe6a9;
-  color: #987644;
-}
-
-.blue {
-  background: #c5eaff;
-  color: #527c9c;
-}
-
-.peach {
-  background: #ffcdb8;
-  color: #9a6956;
-}
-
-.lilac {
-  background: #e9d7ff;
-  color: #82649e;
-}
-
-.aqua {
-  background: #bcece9;
-  color: #4c8580;
-}
-
-/* FORMULARIOS */
+.pink { background: #ffd0df; color: #945c79; }
+.purple { background: #d9caff; color: #725d9a; }
+.mint { background: #bfe9dc; color: #527f70; }
+.yellow { background: #ffe6a9; color: #987644; }
+.blue { background: #c5eaff; color: #527c9c; }
+.peach { background: #ffcdb8; color: #9a6956; }
+.lilac { background: #e9d7ff; color: #82649e; }
+.aqua { background: #bcece9; color: #4c8580; }
 
 .app-form {
   display: flex;
@@ -236,15 +179,11 @@ textarea:focus {
   box-shadow: 0 0 0 4px #f5edff;
 }
 
-/* BOTONES GENERALES */
-
 button {
   cursor: pointer;
   font-family: 'Baloo 2', cursive;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-
-/* BOTÓN REGISTRAR Y GUARDAR */
 
 .app-form button {
   width: 100%;
@@ -253,22 +192,11 @@ button {
   padding: 14px 20px;
   border: 3px solid white;
   border-radius: 25px;
-
-  background: linear-gradient(
-    120deg,
-    #ffacd0,
-    #d6baff,
-    #aee5ff
-  );
-
+  background: linear-gradient(120deg, #ffacd0, #d6baff, #aee5ff);
   color: #76547e;
   font-size: 22px;
   font-weight: 800;
-
-  box-shadow:
-    0 6px 0 #d9b8e8,
-    0 9px 15px #ead8ef;
-
+  box-shadow: 0 6px 0 #d9b8e8, 0 9px 15px #ead8ef;
   text-shadow: 1px 1px 0 white;
 }
 
@@ -277,7 +205,23 @@ button {
   box-shadow: 0 2px 0 #d9b8e8;
 }
 
-/* RECETARIO */
+.register-button {
+  letter-spacing: 0.3px;
+}
+
+.small-note {
+  margin-top: 20px;
+  color: #a18aa5;
+  font-size: 13px;
+  text-align: center;
+}
+
+.result-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f4eaff;
+}
 
 .content-grid {
   display: grid;
@@ -307,8 +251,6 @@ button {
   box-shadow: 0 4px 0 #efbfd1;
 }
 
-/* AVISOS */
-
 .notice {
   padding: 14px;
   margin-top: 18px;
@@ -318,23 +260,14 @@ button {
   font-size: 14px;
 }
 
-/* ASISTENTE */
-
 .assistant-card {
   text-align: center;
-  background: linear-gradient(
-    135deg,
-    #fce9f4,
-    #eee8ff,
-    #e8f7ff
-  );
+  background: linear-gradient(135deg, #fce9f4, #eee8ff, #e8f7ff);
 }
 
 .assistant-icon {
   font-size: 55px;
 }
-
-/* BOTÓN PARA REGRESAR */
 
 .back-button {
   width: 100%;
@@ -353,8 +286,6 @@ button {
   transform: translateY(3px);
 }
 
-/* PIE DE PÁGINA */
-
 footer {
   padding: 22px;
   text-align: center;
@@ -363,19 +294,9 @@ footer {
   font-weight: 700;
 }
 
-/* ELEMENTOS OCULTOS */
-
 [hidden] {
   display: none !important;
 }
-
-/* ANIMACIÓN SUAVE */
-
-button:active {
-  filter: brightness(0.98);
-}
-
-/* DISEÑO PARA CELULARES */
 
 @media (max-width: 600px) {
   body {

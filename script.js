@@ -1,10 +1,28 @@
-// NAVEGACIÓN ENTRE SECCIONES
-
-const pages = document.querySelectorAll(".page");
+const registrationPage = document.getElementById("registrationPage");
+const homePage = document.getElementById("homePage");
+const profileForm = document.getElementById("profileForm");
 const backHome = document.getElementById("backHome");
 
+let babyProfile = null;
+let favorites = [];
+let trackingEntries = [];
+
+const today = new Date();
+const todayString = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+
+document.getElementById("birthDate").max = todayString;
+document.getElementById("foodDate").max = todayString;
+document.getElementById("foodDate").value = todayString;
+
+
+// CAMBIAR DE PANTALLA
+
 function showPage(pageId) {
-  pages.forEach(page => {
+  document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
@@ -14,29 +32,11 @@ function showPage(pageId) {
     selectedPage.classList.add("active");
   }
 
-  backHome.hidden = pageId === "home";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  backHome.hidden = pageId === "registrationPage" || pageId === "homePage";
 }
 
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
-});
 
-backHome.addEventListener("click", () => {
-  showPage("home");
-});
-
-
-// PERFIL DEL BEBÉ
-
-const profileForm = document.getElementById("profileForm");
-const profileResult = document.getElementById("profileResult");
+// REGISTRO INICIAL DEL BEBÉ
 
 profileForm.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -47,105 +47,180 @@ profileForm.addEventListener("submit", function(event) {
   const feedingInfo = document.getElementById("feedingInfo").value.trim();
 
   if (!name || !birthDate) {
-    profileResult.textContent =
-      "Completa el nombre y la fecha de nacimiento.";
+    alert("Completa el nombre y la fecha de nacimiento.");
     return;
   }
 
-  const date = new Date(birthDate + "T00:00:00");
+  const parsedDate = new Date(birthDate + "T00:00:00");
 
-  if (Number.isNaN(date.getTime()) || date > new Date()) {
-    profileResult.textContent =
-      "Comprueba la fecha de nacimiento.";
+  if (Number.isNaN(parsedDate.getTime()) || birthDate > todayString) {
+    alert("Introduce una fecha de nacimiento válida.");
     return;
   }
 
-  let months =
-    (new Date().getFullYear() - date.getFullYear()) * 12 +
-    (new Date().getMonth() - date.getMonth());
+  babyProfile = {
+    name,
+    birthDate,
+    allergies: allergies || "No especificadas",
+    feedingInfo: feedingInfo || "Sin información adicional"
+  };
 
-  if (new Date().getDate() < date.getDate()) {
-    months--;
-  }
+  const welcomeMessage = document.getElementById("welcomeMessage");
+  welcomeMessage.textContent = `¡Hola! Bienvenido/a con ${name} 💗`;
 
-  const years = Math.floor(months / 12);
-  const remainingMonths = months % 12;
+  renderProfile();
 
-  let ageText = years > 0
-    ? `${years} año(s) y ${remainingMonths} mes(es)`
-    : `${months} mes(es)`;
+  alert("¡Perfil registrado correctamente! 🍼");
 
-  profileResult.textContent =
-    `Perfil de prueba creado 🍼\n` +
-    `Nombre: ${name}\n` +
-    `Edad calculada: ${ageText}\n` +
-    `Alergias: ${allergies || "No especificadas"}\n` +
-    `Alimentación: ${feedingInfo || "Sin información adicional"}`;
+  showPage("homePage");
 });
 
 
-// BUSCADOR DEL RECETARIO
+// MOSTRAR PERFIL
+
+function renderProfile() {
+  const savedProfile = document.getElementById("savedProfile");
+
+  if (!babyProfile) {
+    savedProfile.textContent = "No hay un perfil registrado.";
+    return;
+  }
+
+  savedProfile.innerHTML = `
+    <h3>🧸 ${escapeHTML(babyProfile.name)}</h3>
+    <p><strong>Fecha de nacimiento:</strong> ${escapeHTML(babyProfile.birthDate)}</p>
+    <p><strong>Alergias:</strong> ${escapeHTML(babyProfile.allergies)}</p>
+    <p><strong>Información alimentaria:</strong> ${escapeHTML(babyProfile.feedingInfo)}</p>
+  `;
+}
+
+
+// PROTEGER TEXTO INSERTADO EN HTML
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return replacements[character];
+  });
+}
+
+
+// NAVEGACIÓN DEL MENÚ
+
+document.querySelectorAll(".menu-card").forEach(button => {
+  button.addEventListener("click", function() {
+    const pageId = this.dataset.page;
+    showPage(pageId);
+  });
+});
+
+backHome.addEventListener("click", function() {
+  showPage("homePage");
+});
+
+
+// BUSCADOR DE RECETAS
 
 const recipeSearch = document.getElementById("recipeSearch");
 
 recipeSearch.addEventListener("input", function() {
-  const search = this.value.toLowerCase();
+  const searchText = this.value.toLowerCase();
 
   document.querySelectorAll(".recipe-card").forEach(card => {
-    const content = card.textContent.toLowerCase();
-    card.hidden = !content.includes(search);
+    const cardText = card.textContent.toLowerCase();
+
+    card.style.display = cardText.includes(searchText)
+      ? "block"
+      : "none";
   });
 });
 
 
 // FAVORITOS
 
-const favorites = [];
-
-function renderFavorites() {
-  const favoriteList = document.getElementById("favoriteList");
-
-  favoriteList.replaceChildren();
-
-  if (favorites.length === 0) {
-    favoriteList.textContent = "Todavía no tienes favoritos.";
-    return;
-  }
-
-  favorites.forEach(item => {
-    const entry = document.createElement("p");
-    entry.textContent = "⭐ " + item;
-    favoriteList.appendChild(entry);
-  });
-}
-
-document.querySelectorAll(".favorite-button").forEach(button => {
+document.querySelectorAll("[data-favorite]").forEach(button => {
   button.addEventListener("click", function() {
-    const name = this.dataset.favorite;
-    const index = favorites.indexOf(name);
+    const recipeName = this.dataset.favorite;
 
-    if (index === -1) {
-      favorites.push(name);
-      this.textContent = "★ Guardado";
+    if (favorites.includes(recipeName)) {
+      favorites = favorites.filter(item => item !== recipeName);
+      this.textContent = "♡ Añadir a favoritos";
     } else {
-      favorites.splice(index, 1);
-      this.textContent = "☆ Guardar";
+      favorites.push(recipeName);
+      this.textContent = "♥ Añadido a favoritos";
     }
 
     renderFavorites();
   });
 });
 
+function renderFavorites() {
+  const favoriteList = document.getElementById("favoriteList");
 
-// DIARIO ALIMENTARIO
+  favoriteList.innerHTML = "";
+
+  if (favorites.length === 0) {
+    favoriteList.textContent = "Aún no tienes favoritos.";
+    return;
+  }
+
+  favorites.forEach(name => {
+    const card = document.createElement("article");
+    card.className = "info-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "💗 " + name;
+
+    card.appendChild(title);
+    favoriteList.appendChild(card);
+  });
+}
+
+
+// REGISTRO ALIMENTARIO
 
 const trackingForm = document.getElementById("trackingForm");
-const trackingList = document.getElementById("trackingList");
 
-const trackingEntries = [];
+trackingForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const foodName = document.getElementById("foodName").value.trim();
+  const foodDate = document.getElementById("foodDate").value;
+  const observation = document.getElementById("foodObservation").value.trim();
+
+  if (!foodName || !foodDate) {
+    alert("Completa el alimento y la fecha.");
+    return;
+  }
+
+  if (foodDate > todayString) {
+    alert("La fecha no puede ser futura.");
+    return;
+  }
+
+  trackingEntries.push({
+    foodName,
+    foodDate,
+    observation: observation || "Sin observaciones"
+  });
+
+  renderTracking();
+
+  trackingForm.reset();
+  document.getElementById("foodDate").value = todayString;
+});
 
 function renderTracking() {
-  trackingList.replaceChildren();
+  const trackingList = document.getElementById("trackingList");
+
+  trackingList.innerHTML = "";
 
   if (trackingEntries.length === 0) {
     trackingList.textContent = "Todavía no hay registros.";
@@ -153,54 +228,24 @@ function renderTracking() {
   }
 
   trackingEntries.forEach(entry => {
-    const card = document.createElement("div");
-    card.className = "tracking-entry";
+    const card = document.createElement("article");
+    card.className = "info-card";
 
     const title = document.createElement("h3");
-    title.textContent = "🍽️ " + entry.food;
+    title.textContent = "🍓 " + entry.foodName;
 
     const date = document.createElement("p");
-    date.textContent = "Fecha: " + entry.date;
+    date.textContent = "Fecha: " + entry.foodDate;
 
     const observation = document.createElement("p");
-    observation.textContent =
-      "Observación: " + (entry.observation || "Sin observaciones");
+    observation.textContent = "Observaciones: " + entry.observation;
 
     card.append(title, date, observation);
     trackingList.appendChild(card);
   });
 }
 
-trackingForm.addEventListener("submit", function(event) {
-  event.preventDefault();
 
-  const food = document.getElementById("foodName").value.trim();
-  const date = document.getElementById("foodDate").value;
-  const observation = document.getElementById("foodObservation").value.trim();
+// INICIO: SIEMPRE MOSTRAR EL REGISTRO
 
-  if (!food || !date) {
-    return;
-  }
-
-  trackingEntries.push({
-    food,
-    date,
-    observation
-  });
-
-  renderTracking();
-  trackingForm.reset();
-});
-
-
-// FECHA MÁXIMA DEL REGISTRO
-
-const today = new Date().toLocaleDateString("en-CA");
-
-document.getElementById("birthDate").max = today;
-document.getElementById("foodDate").max = today;
-
-
-// INICIO
-
-showPage("home");
+showPage("registrationPage");
