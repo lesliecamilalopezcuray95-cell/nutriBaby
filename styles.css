@@ -154,7 +154,8 @@ label {
 }
 
 input,
-textarea {
+textarea,
+select {
   display: block;
   width: 100%;
   min-width: 0;
@@ -173,7 +174,8 @@ textarea {
 }
 
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   outline: none;
   border-color: #d5b5f5;
   box-shadow: 0 0 0 4px #f5edff;
@@ -238,17 +240,74 @@ button {
   font-size: 42px;
 }
 
-.favorite-button {
+.favorite-button,
+.detail-button,
+.secondary-button {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 10px;
   padding: 13px;
   border: 2px solid white;
   border-radius: 18px;
-  background: #ffe0ed;
-  color: #945c79;
   font-size: 17px;
   font-weight: 800;
+}
+
+.favorite-button {
+  background: #ffe0ed;
+  color: #945c79;
   box-shadow: 0 4px 0 #efbfd1;
+}
+
+.detail-button {
+  background: #e8dcff;
+  color: #725d9a;
+  box-shadow: 0 4px 0 #d1c0ef;
+}
+
+.secondary-button {
+  background: #dff5ef;
+  color: #527f70;
+  box-shadow: 0 4px 0 #c4e6db;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2px solid #f3d9eb;
+  border-radius: 30px;
+  background: #fff0f7;
+  color: #8d6689;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ingredient-chip button {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f4c7dd;
+  color: #885a78;
+  font-size: 19px;
+  line-height: 1;
+}
+
+#recipeFilterInfo {
+  text-align: left;
+}
+
+#recipeDetail {
+  scroll-margin-top: 15px;
 }
 
 .notice {
@@ -333,7 +392,8 @@ footer {
   }
 
   input,
-  textarea {
+  textarea,
+  select {
     padding: 16px;
     font-size: 17px;
   }

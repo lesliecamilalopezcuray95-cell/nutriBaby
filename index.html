@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8d7eb">
   <title>NutriBaby 🍼</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -35,10 +35,18 @@
         <input type="date" id="birthDate" required>
 
         <label for="allergies">Alergias conocidas</label>
-        <textarea id="allergies" placeholder="Escribe las alergias conocidas o indica si no se conocen."></textarea>
+        <textarea id="allergies" placeholder="Ej. huevo, leche, maní. Separa cada una con comas."></textarea>
 
-        <label for="feedingInfo">Información sobre su alimentación</label>
-        <textarea id="feedingInfo" placeholder="Información que quieras tener presente..."></textarea>
+        <label for="feedingTexture">Textura que consume actualmente</label>
+        <select id="feedingTexture">
+          <option value="">Todavía no especificada</option>
+          <option value="papillas">Papillas y purés</option>
+          <option value="machacados">Texturas machacadas</option>
+          <option value="blandos">Texturas blandas y espesas</option>
+        </select>
+
+        <label for="feedingInfo">Información adicional sobre su alimentación</label>
+        <textarea id="feedingInfo" placeholder="Observaciones importantes..."></textarea>
 
         <button type="submit" id="profileSubmitButton" class="register-button">
           Registrar bebé ♡
@@ -46,8 +54,8 @@
       </form>
 
       <p class="small-note">
-        Prototipo de prueba. Evita introducir información médica
-        o datos personales reales.
+        Prototipo de prueba. Utiliza datos ficticios.
+        La información alimentaria debe ser revisada por profesionales.
       </p>
     </div>
   </section>
@@ -76,31 +84,44 @@
   <!-- RECETARIO -->
   <section id="recipesPage" class="page">
     <h2>Recetario 🍓</h2>
-    <p>Explora ideas de alimentación infantil. Las fichas deberán ser revisadas por profesionales antes de utilizarse.</p>
+    <p>Indica qué ingredientes tienes disponibles. NutriBaby buscará preparaciones que coincidan con todos los filtros.</p>
 
-    <input type="search" id="recipeSearch" placeholder="Buscar receta...">
+    <article class="info-card">
+      <h3>🧺 Ingredientes disponibles</h3>
+      <form id="ingredientForm" class="app-form">
+        <label for="ingredientInput">¿Qué tienes en casa?</label>
+        <input
+          type="text"
+          id="ingredientInput"
+          placeholder="Escribe un ingrediente..."
+          autocomplete="off"
+        >
+        <button type="submit">+ Agregar ingrediente</button>
+      </form>
 
-    <div class="content-grid">
-      <article class="recipe-card">
-        <div class="recipe-emoji">🥕</div>
-        <h3>Idea de puré vegetal</h3>
-        <p>Ficha educativa pendiente de validación profesional.</p>
-        <button class="favorite-button" data-favorite="Puré vegetal">♡ Añadir a favoritos</button>
-      </article>
+      <div id="ingredientList" class="chip-list"></div>
 
-      <article class="recipe-card">
-        <div class="recipe-emoji">🍐</div>
-        <h3>Idea de preparación con fruta</h3>
-        <p>Ficha educativa pendiente de validación profesional.</p>
-        <button class="favorite-button" data-favorite="Preparación con fruta">♡ Añadir a favoritos</button>
-      </article>
+      <button type="button" id="clearIngredients" class="secondary-button">
+        Limpiar ingredientes
+      </button>
+    </article>
 
-      <article class="recipe-card">
-        <div class="recipe-emoji">🥑</div>
-        <h3>Idea de preparación con vegetales</h3>
-        <p>Ficha educativa pendiente de validación profesional.</p>
-        <button class="favorite-button" data-favorite="Preparación con vegetales">♡ Añadir a favoritos</button>
-      </article>
+    <article class="info-card">
+      <h3>🔎 Buscar preparaciones</h3>
+      <input type="search" id="recipeSearch" placeholder="Buscar por nombre o ingrediente...">
+
+      <p id="recipeFilterInfo" class="small-note">
+        Primero registra la textura del bebé y los ingredientes disponibles.
+      </p>
+    </article>
+
+    <div id="recipeResults" class="content-grid"></div>
+
+    <div id="recipeDetail" class="info-card" hidden></div>
+
+    <div class="notice">
+      Las preparaciones solo podrán aparecer cuando sus ingredientes,
+      alérgenos, textura y seguridad hayan sido revisados por profesionales.
     </div>
   </section>
 
@@ -134,7 +155,7 @@
   <!-- REGISTRO ALIMENTARIO -->
   <section id="trackingPage" class="page">
     <h2>Registro alimentario 📖</h2>
-    <p>Organiza las observaciones sobre la alimentación.</p>
+    <p>Registra los alimentos y la textura que consume actualmente.</p>
 
     <form id="trackingForm" class="app-form">
       <label for="foodName">Alimento registrado</label>
@@ -142,6 +163,14 @@
 
       <label for="foodDate">Fecha</label>
       <input type="date" id="foodDate" required>
+
+      <label for="trackingTexture">Textura registrada</label>
+      <select id="trackingTexture">
+        <option value="">No actualizar la textura</option>
+        <option value="papillas">Papillas y purés</option>
+        <option value="machacados">Texturas machacadas</option>
+        <option value="blandos">Texturas blandas y espesas</option>
+      </select>
 
       <label for="foodObservation">Observaciones</label>
       <textarea id="foodObservation" placeholder="Escribe tus observaciones..."></textarea>
@@ -183,7 +212,7 @@
   </section>
 
 
-  <!-- PERFIL EDITABLE -->
+  <!-- PERFIL -->
   <section id="profilePage" class="page">
     <h2>Perfil del bebé 👶</h2>
     <div id="savedProfile" class="info-card"></div>
@@ -251,6 +280,6 @@
   <p>NutriBaby ♡ Cuidar, aprender y crecer.</p>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
