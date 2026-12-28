@@ -7,38 +7,66 @@ let favorites = [];
 let trackingEntries = [];
 let availableIngredients = [];
 
-// CATÁLOGO DE RECETAS
-// Las fichas de ejemplo están desactivadas.
-// Solo se mostrarán recetas revisadas y aprobadas profesionalmente.
+// ======================================
+// FUENTES Y FICHAS EDUCATIVAS
+// ======================================
 
-const recipes = [
+const sources = {
+  ins: {
+    name: "Instituto Nacional de Salud del Perú",
+    url: "https://alimentacionsaludable.ins.gob.pe/ninos-y-ninas/alimentacion-complementaria"
+  },
+  preparations: {
+    name: "INS: preparaciones para niños de 6 a 23 meses",
+    url: "https://alimentacionsaludable.ins.gob.pe/ninos-y-ninas/alimentacion-complementaria/preparaciones-para-ninos-de-6-23-meses"
+  },
+  minsa: {
+    name: "MINSA: Guías alimentarias para menores de 2 años",
+    url: "https://www.gob.pe/institucion/minsa/informes-publicaciones/3149408-guias-alimentarias-para-ninas-y-ninos-menores-de-2-anos-de-edad"
+  }
+};
+
+// Son fichas educativas, NO recetas clínicamente aprobadas.
+const educationalCards = [
   {
-    id: "demo-1",
-    name: "Ficha demostrativa de papilla",
-    description: "Ejemplo de cómo se estructura una ficha.",
+    id: "guide-1",
+    name: "Consistencia espesa",
     emoji: "🥣",
-    ingredients: ["ingrediente_demo_1", "ingrediente_demo_2"],
-    allergens: [],
     texture: "papillas",
-    instructions: [],
-    nutrition: "Pendiente de evaluación.",
-    safetyVerified: false,
-    validated: false
+    description:
+      "El INS describe el uso de preparaciones espesas, como papillas y purés, al comenzar la alimentación complementaria.",
+    recommendation:
+      "La consistencia debe adaptarse al desarrollo y las habilidades del niño. Evitar convertir las preparaciones en líquidos demasiado aguados.",
+    source: "ins"
   },
   {
-    id: "demo-2",
-    name: "Ficha demostrativa de textura machacada",
-    description: "Ejemplo de una ficha de otra categoría.",
+    id: "guide-2",
+    name: "Texturas machacadas",
     emoji: "🥑",
-    ingredients: ["ingrediente_demo_3", "ingrediente_demo_4"],
-    allergens: [],
     texture: "machacados",
-    instructions: [],
-    nutrition: "Pendiente de evaluación.",
-    safetyVerified: false,
-    validated: false
+    description:
+      "La guía del INS explica que la consistencia puede avanzar gradualmente hacia alimentos aplastados y desmenuzados.",
+    recommendation:
+      "La progresión de textura debe considerar las habilidades del niño y las recomendaciones de su profesional de salud.",
+    source: "ins"
+  },
+  {
+    id: "guide-3",
+    name: "Alimentación variada",
+    emoji: "🥕",
+    texture: "blandos",
+    description:
+      "Las guías alimentarias del Perú promueven una alimentación complementaria variada y adaptada al desarrollo.",
+    recommendation:
+      "La textura y la presentación deben adecuarse a las habilidades de alimentación. Evitar alimentos con riesgo de atragantamiento.",
+    source: "minsa"
   }
 ];
+
+// Catálogo de recetas reales.
+// Se incorporarán fichas documentadas y revisadas.
+// No inventar ingredientes, instrucciones ni alérgenos.
+const recipes = [];
 
 const textureNames = {
   papillas: "Papillas y purés",
@@ -59,7 +87,9 @@ document.getElementById("foodDate").max = todayString;
 document.getElementById("foodDate").value = todayString;
 
 
+// ======================================
 // NAVEGACIÓN
+// ======================================
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -79,10 +109,16 @@ function showPage(pageId) {
     renderIngredients();
     renderRecipes();
   }
+
+  if (pageId === "profilePage") renderProfile();
+  if (pageId === "trackingPage") renderTracking();
+  if (pageId === "favoritesPage") renderFavorites();
 }
 
 
-// CALCULAR EDAD
+// ======================================
+// EDAD
+// ======================================
 
 function calculateAge(dateString) {
   const birth = new Date(dateString + "T00:00:00");
@@ -90,11 +126,8 @@ function calculateAge(dateString) {
 
   let years = now.getFullYear() - birth.getFullYear();
   let months = now.getMonth() - birth.getMonth();
-  const days = now.getDate() - birth.getDate();
 
-  if (days < 0) {
-    months--;
-  }
+  if (now.getDate() < birth.getDate()) months--;
 
   if (months < 0) {
     years--;
@@ -109,7 +142,9 @@ function calculateAge(dateString) {
 }
 
 
-// NORMALIZAR TEXTO
+// ======================================
+// NORMALIZACIÓN Y SEGURIDAD
+// ======================================
 
 function normalizeText(value) {
   return String(value)
@@ -119,33 +154,119 @@ function normalizeText(value) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
 
-// CONVERTIR ALERGIAS EN UNA LISTA
+    return replacements[character];
+  });
+}
+
+
+// ======================================
+// ALERGIAS
+// ======================================
+
+// null significa que no se conoce el estado.
+// [] significa que el cuidador declaró que no conoce alergias.
 
 function getAllergies() {
-  if (!babyProfile || !babyProfile.allergies) {
-    return [];
-  }
+  if (!babyProfile) return null;
 
-  const text = normalizeText(babyProfile.allergies);
+  const original = babyProfile.allergies.trim();
+  const text = normalizeText(original);
 
   if (
-    text.includes("no especific") ||
-    text.includes("no se conocen") ||
+    !text ||
+    text === "no especificadas" ||
+    text === "no especificadas aun" ||
+    text === "no se conocen" ||
+    text === "desconocidas"
+  ) {
+    return null;
+  }
+
+  if (
     text === "ninguna" ||
+    text === "ninguna conocida" ||
     text === "no"
   ) {
     return [];
   }
 
-  return babyProfile.allergies
+  return original
     .split(/[,;\n]+/)
     .map(item => normalizeText(item))
     .filter(Boolean);
 }
 
 
-// REGISTRAR O ACTUALIZAR PERFIL
+// Equivalencias básicas para mejorar la búsqueda.
+// No sustituyen una revisión completa de ingredientes.
+
+const allergenAliases = {
+  leche: ["leche", "lacteos", "caseina", "suero de leche"],
+  huevo: ["huevo", "clara", "yema"],
+  mani: ["mani", "cacahuate", "cacahuetes"],
+  pescado: ["pescado"],
+  soja: ["soja", "soya"],
+  trigo: ["trigo", "gluten"],
+  frutos_secos: [
+    "frutos secos",
+    "nueces",
+    "almendras",
+    "avellanas",
+    "castanas"
+  ]
+};
+
+function expandAllergen(allergen) {
+  const normalized = normalizeText(allergen);
+  const result = [normalized];
+
+  Object.entries(allergenAliases).forEach(([key, values]) => {
+    if (values.includes(normalized) || normalized === key) {
+      result.push(key, ...values);
+    }
+  });
+
+  return result;
+}
+
+function hasRegisteredAllergen(recipe) {
+  const allergies = getAllergies();
+
+  // Si no se conoce el estado de alergias, no recomendar recetas.
+  if (allergies === null) return true;
+
+  const recipeTerms = [
+    ...(recipe.allergens || []),
+    ...(recipe.ingredients || [])
+  ].map(normalizeText);
+
+  return allergies.some(allergy => {
+    const equivalents = expandAllergen(allergy);
+
+    return recipeTerms.some(term =>
+      equivalents.some(alias =>
+        term === alias ||
+        term.includes(alias) ||
+        alias.includes(term)
+      )
+    );
+  });
+}
+
+
+// ======================================
+// PERFIL
+// ======================================
 
 profileForm.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -197,8 +318,6 @@ profileForm.addEventListener("submit", function(event) {
 });
 
 
-// MOSTRAR PERFIL
-
 function renderProfile() {
   const savedProfile = document.getElementById("savedProfile");
 
@@ -207,20 +326,17 @@ function renderProfile() {
     return;
   }
 
-  const age = calculateAge(babyProfile.birthDate);
-
   savedProfile.innerHTML = `
     <h3>🧸 ${escapeHTML(babyProfile.name)}</h3>
     <p><strong>Fecha de nacimiento:</strong> ${escapeHTML(babyProfile.birthDate)}</p>
-    <p><strong>Edad calculada:</strong> ${escapeHTML(age)}</p>
-    <p><strong>Alergias:</strong> ${escapeHTML(babyProfile.allergies)}</p>
+    <p><strong>Edad calculada:</strong> ${escapeHTML(calculateAge(babyProfile.birthDate))}</p>
+    <p><strong>Alergias declaradas:</strong> ${escapeHTML(babyProfile.allergies)}</p>
     <p><strong>Textura registrada:</strong> ${escapeHTML(textureNames[babyProfile.texture] || "No especificada")}</p>
     <p><strong>Información adicional:</strong> ${escapeHTML(babyProfile.feedingInfo)}</p>
+    <p><small>Los datos de alergias son declarados por el cuidador y no constituyen una evaluación médica.</small></p>
   `;
 }
 
-
-// EDITAR PERFIL
 
 document.getElementById("editProfileButton").addEventListener("click", function() {
   if (!babyProfile) return;
@@ -236,7 +352,9 @@ document.getElementById("editProfileButton").addEventListener("click", function(
   document.getElementById("feedingTexture").value = babyProfile.texture || "";
 
   document.getElementById("feedingInfo").value =
-    babyProfile.feedingInfo === "Sin información adicional" ? "" : babyProfile.feedingInfo;
+    babyProfile.feedingInfo === "Sin información adicional"
+      ? ""
+      : babyProfile.feedingInfo;
 
   document.getElementById("formTitle").textContent = "Editar perfil ✏️";
   document.getElementById("profileSubmitButton").textContent = "Guardar cambios ♡";
@@ -245,24 +363,9 @@ document.getElementById("editProfileButton").addEventListener("click", function(
 });
 
 
-// PROTEGER TEXTO INSERTADO EN HTML
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return replacements[character];
-  });
-}
-
-
-// NAVEGACIÓN DEL MENÚ
+// ======================================
+// MENÚ
+// ======================================
 
 document.querySelectorAll(".menu-card").forEach(button => {
   button.addEventListener("click", function() {
@@ -275,7 +378,9 @@ backHome.addEventListener("click", function() {
 });
 
 
+// ======================================
 // INGREDIENTES DISPONIBLES
+// ======================================
 
 document.getElementById("ingredientForm").addEventListener("submit", function(event) {
   event.preventDefault();
@@ -347,25 +452,9 @@ document.getElementById("clearIngredients").addEventListener("click", function()
 });
 
 
-// COMPROBAR SI UNA RECETA CONTIENE ALÉRGENOS REGISTRADOS
-
-function hasRegisteredAllergen(recipe) {
-  const allergies = getAllergies();
-
-  if (allergies.length === 0) {
-    return false;
-  }
-
-  const recipeAllergens = (recipe.allergens || [])
-    .map(normalizeText);
-
-  return allergies.some(allergy =>
-    recipeAllergens.includes(allergy)
-  );
-}
-
-
-// COMPROBAR SI ESTÁN DISPONIBLES TODOS LOS INGREDIENTES
+// ======================================
+// MOTOR DE RECOMENDACIONES
+// ======================================
 
 function hasAllIngredients(recipe) {
   const available = availableIngredients.map(normalizeText);
@@ -375,41 +464,26 @@ function hasAllIngredients(recipe) {
   );
 }
 
-
-// FILTRO GENERAL DE RECETAS
-
 function getEligibleRecipes() {
-  if (!babyProfile || !babyProfile.texture) {
-    return [];
-  }
+  if (!babyProfile || !babyProfile.texture) return [];
+
+  // No mostrar recetas si el estado de alergias es desconocido.
+  if (getAllergies() === null) return [];
 
   return recipes.filter(recipe => {
-    // Solo fichas validadas y con seguridad revisada.
-    if (!recipe.validated || !recipe.safetyVerified) {
-      return false;
-    }
-
-    // Debe coincidir exactamente con la textura registrada.
-    if (recipe.texture !== babyProfile.texture) {
-      return false;
-    }
-
-    // Debe tener todos los ingredientes disponibles.
-    if (!hasAllIngredients(recipe)) {
-      return false;
-    }
-
-    // Se excluyen las alergias registradas.
-    if (hasRegisteredAllergen(recipe)) {
-      return false;
-    }
+    if (recipe.approvalStatus !== "approved") return false;
+    if (recipe.texture !== babyProfile.texture) return false;
+    if (!hasAllIngredients(recipe)) return false;
+    if (hasRegisteredAllergen(recipe)) return false;
 
     return true;
   });
 }
 
 
-// MOSTRAR RECETAS
+// ======================================
+// BUSCADOR
+// ======================================
 
 document.getElementById("recipeSearch").addEventListener("input", renderRecipes);
 
@@ -417,80 +491,143 @@ document.getElementById("recipeSearch").addEventListener("input", renderRecipes)
 function renderRecipes() {
   const results = document.getElementById("recipeResults");
   const info = document.getElementById("recipeFilterInfo");
-  const search = normalizeText(document.getElementById("recipeSearch").value);
+  const search = normalizeText(
+    document.getElementById("recipeSearch").value
+  );
 
   results.innerHTML = "";
 
   if (!babyProfile || !babyProfile.texture) {
-    info.textContent =
-      "No hay una textura registrada. Completa el perfil o actualiza el registro alimentario.";
-    results.textContent = "No se pueden mostrar preparaciones sin una textura registrada.";
+    info.textContent = "Completa el perfil para consultar las fichas.";
+    results.textContent = "Todavía no hay una textura registrada.";
     return;
   }
-
-  if (availableIngredients.length === 0) {
-    info.textContent = "Agrega los ingredientes que tienes en casa.";
-    results.textContent = "Necesitamos conocer tus ingredientes disponibles.";
-    return;
-  }
-
-  const eligibleRecipes = getEligibleRecipes();
-
-  const filtered = eligibleRecipes.filter(recipe => {
-    const searchable = normalizeText(
-      recipe.name + " " +
-      recipe.description + " " +
-      recipe.ingredients.join(" ")
-    );
-
-    return searchable.includes(search);
-  });
 
   info.textContent =
     `Textura registrada: ${textureNames[babyProfile.texture]}. ` +
     `Ingredientes disponibles: ${availableIngredients.length}.`;
 
-  if (filtered.length === 0) {
-    results.textContent =
-      "No hay preparaciones verificadas que coincidan con todos los ingredientes, la textura y las restricciones registradas.";
-    return;
-  }
+  // Fichas educativas basadas en las fuentes oficiales.
+  const guides = educationalCards.filter(card => {
+    const searchable = normalizeText(
+      card.name + " " + card.description + " " + card.recommendation
+    );
 
-  filtered.forEach(recipe => {
-    const card = document.createElement("article");
-    card.className = "recipe-card";
+    return (
+      card.texture === babyProfile.texture &&
+      searchable.includes(search)
+    );
+  });
+
+  guides.forEach(card => {
+    const source = sources[card.source];
+
+    const article = document.createElement("article");
+    article.className = "recipe-card";
 
     const emoji = document.createElement("div");
     emoji.className = "recipe-emoji";
-    emoji.textContent = recipe.emoji;
+    emoji.textContent = card.emoji;
 
     const title = document.createElement("h3");
-    title.textContent = recipe.name;
+    title.textContent = card.name;
 
     const description = document.createElement("p");
-    description.textContent = recipe.description;
+    description.textContent = card.description;
 
-    const detailButton = document.createElement("button");
-    detailButton.className = "detail-button";
-    detailButton.textContent = "Ver preparación";
-    detailButton.addEventListener("click", () => showRecipeDetail(recipe));
+    const recommendation = document.createElement("p");
+    recommendation.textContent = card.recommendation;
 
-    const favoriteButton = document.createElement("button");
-    favoriteButton.className = "favorite-button";
+    const sourceLink = document.createElement("a");
+    sourceLink.href = source.url;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = "Consultar fuente oficial ↗";
 
-    favoriteButton.textContent = favorites.includes(recipe.id)
-      ? "♥ En favoritos"
-      : "♡ Añadir a favoritos";
+    const status = document.createElement("p");
+    status.textContent = "Ficha educativa informativa; no es una receta aprobada.";
 
-    favoriteButton.addEventListener("click", () => toggleFavorite(recipe));
+    article.append(
+      emoji,
+      title,
+      description,
+      recommendation,
+      sourceLink,
+      status
+    );
 
-    card.append(emoji, title, description, detailButton, favoriteButton);
-    results.appendChild(card);
+    results.appendChild(article);
   });
+
+  // Recetas completas, cuando existan fichas aprobadas.
+  if (availableIngredients.length > 0 && getAllergies() !== null) {
+    const eligible = getEligibleRecipes().filter(recipe => {
+      const searchable = normalizeText(
+        recipe.name + " " +
+        recipe.description + " " +
+        recipe.ingredients.join(" ")
+      );
+
+      return searchable.includes(search);
+    });
+
+    eligible.forEach(recipe => {
+      const card = document.createElement("article");
+      card.className = "recipe-card";
+
+      const title = document.createElement("h3");
+      title.textContent = recipe.emoji + " " + recipe.name;
+
+      const description = document.createElement("p");
+      description.textContent = recipe.description;
+
+      const detailButton = document.createElement("button");
+      detailButton.type = "button";
+      detailButton.className = "detail-button";
+      detailButton.textContent = "Ver preparación";
+      detailButton.addEventListener("click", () => showRecipeDetail(recipe));
+
+      const favoriteButton = document.createElement("button");
+      favoriteButton.type = "button";
+      favoriteButton.className = "favorite-button";
+
+      favoriteButton.textContent = favorites.includes(recipe.id)
+        ? "♥ En favoritos"
+        : "♡ Añadir a favoritos";
+
+      favoriteButton.addEventListener("click", () => toggleFavorite(recipe));
+
+      card.append(title, description, detailButton, favoriteButton);
+      results.appendChild(card);
+    });
+  }
+
+  if (getAllergies() === null) {
+    const warning = document.createElement("p");
+    warning.textContent =
+      "Para habilitar el filtro de recetas, completa el apartado de alergias. Si no conoces ninguna, indícalo expresamente.";
+    results.appendChild(warning);
+  }
+
+  if (availableIngredients.length === 0) {
+    const message = document.createElement("p");
+    message.textContent =
+      "Agrega los ingredientes que tienes en casa para buscar coincidencias.";
+    results.appendChild(message);
+  }
+
+  if (recipes.length === 0) {
+    const message = document.createElement("p");
+    message.textContent =
+      "El catálogo de recetas completas está en preparación. Por ahora puedes consultar las fichas educativas y sus fuentes oficiales.";
+    results.appendChild(message);
+  }
 }
 
 
-// FICHA INDIVIDUAL
+// ======================================
+// DETALLE DE RECETA
+// ======================================
 
 function showRecipeDetail(recipe) {
   const detail = document.getElementById("recipeDetail");
@@ -503,8 +640,10 @@ function showRecipeDetail(recipe) {
     <p><strong>Textura:</strong> ${escapeHTML(textureNames[recipe.texture])}</p>
     <p><strong>Ingredientes:</strong> ${recipe.ingredients.map(escapeHTML).join(", ")}</p>
     <p><strong>Preparación:</strong> ${recipe.instructions.map(escapeHTML).join("<br>")}</p>
-    <p><strong>Información nutricional:</strong> ${escapeHTML(recipe.nutrition)}</p>
-    <p><strong>Estado:</strong> Revisada y validada profesionalmente.</p>
+    <p><strong>Alérgenos declarados:</strong> ${recipe.allergens.map(escapeHTML).join(", ") || "No indicados"}</p>
+    <p><strong>Información nutricional:</strong> ${escapeHTML(recipe.nutrition || "No disponible")}</p>
+    <p><strong>Fuente:</strong> ${escapeHTML(recipe.sourceName || "Pendiente")}</p>
+    <p><strong>Estado:</strong> Ficha aprobada.</p>
     <button type="button" id="closeRecipeDetail" class="secondary-button">Cerrar ficha</button>
   `;
 
@@ -517,7 +656,9 @@ function showRecipeDetail(recipe) {
 }
 
 
+// ======================================
 // FAVORITOS
+// ======================================
 
 function toggleFavorite(recipe) {
   if (favorites.includes(recipe.id)) {
@@ -553,9 +694,7 @@ function renderFavorites() {
     title.textContent = recipe.emoji + " " + recipe.name;
 
     const status = document.createElement("p");
-    status.textContent = recipe.validated
-      ? "Ficha validada"
-      : "Ficha demostrativa pendiente de validación";
+    status.textContent = "Ficha aprobada.";
 
     card.append(title, status);
     favoriteList.appendChild(card);
@@ -563,85 +702,9 @@ function renderFavorites() {
 }
 
 
+// ======================================
 // REGISTRO ALIMENTARIO
+// ======================================
 
 document.getElementById("trackingForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const foodName = document.getElementById("foodName").value.trim();
-  const foodDate = document.getElementById("foodDate").value;
-  const texture = document.getElementById("trackingTexture").value;
-  const observation = document.getElementById("foodObservation").value.trim();
-
-  if (!foodName || !foodDate) {
-    alert("Completa el alimento y la fecha.");
-    return;
-  }
-
-  if (foodDate > todayString) {
-    alert("La fecha no puede ser futura.");
-    return;
-  }
-
-  trackingEntries.push({
-    foodName,
-    foodDate,
-    texture,
-    observation: observation || "Sin observaciones"
-  });
-
-  // El registro más reciente puede actualizar la textura del perfil.
-  if (texture && babyProfile) {
-    babyProfile.texture = texture;
-    renderProfile();
-  }
-
-  renderTracking();
-  renderRecipes();
-
-  this.reset();
-  document.getElementById("foodDate").value = todayString;
-
-  alert("¡Registro guardado! 💗");
-});
-
-
-function renderTracking() {
-  const trackingList = document.getElementById("trackingList");
-
-  trackingList.innerHTML = "";
-
-  if (trackingEntries.length === 0) {
-    trackingList.textContent = "Todavía no hay registros.";
-    return;
-  }
-
-  [...trackingEntries].reverse().forEach(entry => {
-    const card = document.createElement("article");
-    card.className = "info-card";
-
-    const title = document.createElement("h3");
-    title.textContent = "🍓 " + entry.foodName;
-
-    const date = document.createElement("p");
-    date.textContent = "Fecha: " + entry.foodDate;
-
-    const texture = document.createElement("p");
-    texture.textContent =
-      "Textura: " + (textureNames[entry.texture] || "Sin actualización");
-
-    const observation = document.createElement("p");
-    observation.textContent = "Observaciones: " + entry.observation;
-
-    card.append(title, date, texture, observation);
-    trackingList.appendChild(card);
-  });
-}
-
-
-// INICIO
-
-showPage("registrationPage");
-renderIngredients();
-renderFavorites();
-renderTracking();
+  event.preventDefa
