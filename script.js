@@ -925,4 +925,59 @@ renderRecipes();
 renderTracking();
 renderFavorites();
 
+// ==================================
+// EXPLORADOR INTERACTIVO DE NUTRIENTES
+// ==================================
+
+const nutrientInformation = {
+  carbohidratos: {
+    title: "🍞 Carbohidratos",
+    description: "Son una fuente de energía para el cuerpo. Se encuentran en cereales, tubérculos, frutas y legumbres."
+  },
+
+  proteinas: {
+    title: "🥚 Proteínas",
+    description: "Ayudan a formar y mantener los tejidos del organismo. Están presentes en huevos, pescado, carnes y legumbres."
+  },
+
+  grasas: {
+    title: "🥑 Grasas",
+    description: "Participan en el desarrollo del cerebro, el funcionamiento de las células y la absorción de algunas vitaminas."
+  },
+
+  hierro: {
+    title: "🩸 Hierro",
+    description: "Es un mineral necesario para producir hemoglobina, que ayuda a transportar oxígeno por el organismo."
+  },
+
+  calcio: {
+    title: "🥛 Calcio",
+    description: "Es importante para la formación y el mantenimiento de huesos y dientes."
+  },
+
+  zinc: {
+    title: "🌱 Zinc",
+    description: "Participa en el crecimiento, el funcionamiento del sistema inmunitario y la reparación de tejidos."
+  }
+};
+
+// Seleccionar botones y espacio de información
+const nutrientButtons = document.querySelectorAll("[data-nutrient]");
+const nutritionDetail = document.getElementById("nutritionDetail");
+
+// Activar los botones
+nutrientButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const nutrient = button.dataset.nutrient;
+    const information = nutrientInformation[nutrient];
+
+    if (!information || !nutritionDetail) return;
+
+    nutritionDetail.innerHTML = `
+      <h3>${information.title}</h3>
+      <p>${information.description}</p>
+    `;
+  });
+});
+
 console.log("NutriBaby se ha iniciado correctamente.");
