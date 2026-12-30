@@ -8,6 +8,7 @@
 const profileForm = document.getElementById("profileForm");
 const backHome = document.getElementById("backHome");
 
+// DATOS DE LA APLICACIÓN
 let babyProfile = null;
 let editingProfile = false;
 let favorites = [];
@@ -29,7 +30,14 @@ function saveData() {
   };
 
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const serialized = JSON.stringify(data);
+
+    localStorage.setItem(STORAGE_KEY, serialized);
+
+    // Sincronización con la cuenta de Supabase.
+    if (typeof window.nutriBabySync === "function") {
+      window.nutriBabySync(data);
+    }
   } catch (error) {
     console.error("No se pudieron guardar los datos:", error);
     alert("No se pudieron guardar los datos en este navegador.");
@@ -57,14 +65,12 @@ function loadData() {
       document.getElementById("welcomeMessage").textContent =
         `¡Hola! Bienvenido/a con ${babyProfile.name} 💗`;
     }
-
   } catch (error) {
     console.error("Error al recuperar los datos:", error);
   }
 }
 
 loadData();
-
 
 // ======================================
 // FUENTES EDUCATIVAS
@@ -84,7 +90,6 @@ const sources = {
     url: "https://www.gob.pe/institucion/minsa/informes-publicaciones/3149408-guias-alimentarias-para-ninas-y-ninos-menores-de-2-anos-de-edad"
   }
 };
-
 
 // ======================================
 // FICHAS EDUCATIVAS
@@ -126,11 +131,9 @@ const educationalCards = [
   }
 ];
 
-
 // Catálogo pendiente de revisión profesional.
 // No se presentan recetas como clínicamente aprobadas.
 const recipes = [];
-
 
 // ======================================
 // TEXTURAS Y FECHA
@@ -153,7 +156,6 @@ const todayString = [
 document.getElementById("birthDate").max = todayString;
 document.getElementById("foodDate").max = todayString;
 document.getElementById("foodDate").value = todayString;
-
 
 // ======================================
 // NAVEGACIÓN
@@ -191,7 +193,6 @@ function showPage(pageId) {
   }
 }
 
-
 // ======================================
 // EDAD
 // ======================================
@@ -219,7 +220,6 @@ function calculateAge(dateString) {
   return `${months} mes(es)`;
 }
 
-
 // ======================================
 // NORMALIZACIÓN Y SEGURIDAD
 // ======================================
@@ -233,19 +233,18 @@ function normalizeText(value) {
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
+  const replacements = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  };
 
+  return String(value).replace(/[&<>"']/g, character => {
     return replacements[character];
   });
 }
-
 
 // ======================================
 // ALERGIAS
@@ -280,7 +279,6 @@ function getAllergies() {
     .map(item => normalizeText(item))
     .filter(Boolean);
 }
-
 
 // Equivalencias básicas.
 // No sustituyen una evaluación médica ni garantizan
@@ -338,7 +336,6 @@ function hasRegisteredAllergen(recipe) {
   });
 }
 
-
 // ======================================
 // REGISTRO DEL PERFIL
 // ======================================
@@ -368,10 +365,10 @@ profileForm.addEventListener("submit", function(event) {
   }
 
   babyProfile = {
-    name: name,
-    birthDate: birthDate,
+    name,
+    birthDate,
     allergies: allergies || "No especificadas",
-    texture: texture,
+    texture,
     feedingInfo: feedingInfo || "Sin información adicional"
   };
 
@@ -397,11 +394,9 @@ profileForm.addEventListener("submit", function(event) {
     showPage("profilePage");
   } else {
     alert("¡Perfil registrado correctamente! 🍼");
-
     showPage("homePage");
   }
 });
-
 
 // ======================================
 // MOSTRAR PERFIL
@@ -425,7 +420,6 @@ function renderProfile() {
     <p><small>Los datos de alergias son declarados por el cuidador y no constituyen una evaluación médica.</small></p>
   `;
 }
-
 
 // ======================================
 // EDITAR PERFIL
@@ -461,7 +455,6 @@ document.getElementById("editProfileButton").addEventListener("click", function(
   showPage("registrationPage");
 });
 
-
 // ======================================
 // MENÚ PRINCIPAL
 // ======================================
@@ -475,7 +468,6 @@ document.querySelectorAll(".menu-card").forEach(button => {
 backHome.addEventListener("click", function() {
   showPage("homePage");
 });
-
 
 // ======================================
 // INGREDIENTES DISPONIBLES
@@ -535,6 +527,8 @@ function renderIngredients() {
 
     removeButton.addEventListener("click", function() {
       availableIngredients.splice(index, 1);
+
+      saveData();
       renderIngredients();
       renderRecipes();
     });
@@ -546,10 +540,11 @@ function renderIngredients() {
 
 document.getElementById("clearIngredients").addEventListener("click", function() {
   availableIngredients = [];
+
+  saveData();
   renderIngredients();
   renderRecipes();
 });
-
 
 // ======================================
 // MOTOR DE RECOMENDACIONES
@@ -577,7 +572,6 @@ function getEligibleRecipes() {
     return true;
   });
 }
-
 
 // ======================================
 // BUSCADOR Y FICHAS EDUCATIVAS
@@ -735,7 +729,6 @@ function renderRecipes() {
   }
 }
 
-
 // ======================================
 // DETALLE DE RECETA
 // ======================================
@@ -768,7 +761,6 @@ function showRecipeDetail(recipe) {
     block: "start"
   });
 }
-
 
 // ======================================
 // FAVORITOS
@@ -804,19 +796,17 @@ function renderFavorites() {
 
     const card = document.createElement("article");
     card.className = "info-card";
-    
-    const tittle = document.createElement("h3");
-    tittle.textContent = recipe.emoji + " " +
-    recipe.name;
+
+    const title = document.createElement("h3");
+    title.textContent = recipe.emoji + " " + recipe.name;
 
     const status = document.createElement("p");
     status.textContent = "Ficha pendiente de revisión profesional.";
 
-    card.append(tittle, status);
+    card.append(title, status);
     favoriteList.appendChild(card);
   });
 }
-
 
 // ======================================
 // REGISTRO ALIMENTARIO
@@ -832,8 +822,6 @@ document.getElementById("trackingForm").addEventListener("submit", function(even
 
   const food = document.getElementById("foodName").value.trim();
   const date = document.getElementById("foodDate").value;
-
-  // IMPORTANTE: el ID correcto del HTML es trackingTexture.
   const texture = document.getElementById("trackingTexture").value;
 
   const observation =
@@ -851,14 +839,12 @@ document.getElementById("trackingForm").addEventListener("submit", function(even
 
   trackingEntries.push({
     id: Date.now(),
-    food: food,
-    date: date,
-    texture: texture,
+    food,
+    date,
+    texture,
     observation: observation || "Sin observaciones"
   });
 
-  // Actualizar la textura registrada en el perfil,
-  // si el cuidador seleccionó una.
   if (texture) {
     babyProfile.texture = texture;
   }
@@ -867,8 +853,7 @@ document.getElementById("trackingForm").addEventListener("submit", function(even
 
   this.reset();
 
-  document.getElementById("foodDate").value =
-  todayString;
+  document.getElementById("foodDate").value = todayString;
 
   renderTracking();
   renderProfile();
@@ -876,7 +861,6 @@ document.getElementById("trackingForm").addEventListener("submit", function(even
 
   alert("¡Registro alimentario guardado!");
 });
-
 
 // ======================================
 // MOSTRAR REGISTROS ALIMENTARIOS
@@ -903,9 +887,10 @@ function renderTracking() {
     date.textContent = "Fecha: " + entry.date;
 
     const texture = document.createElement("p");
-    texture.textContent = "Textura: " +
-      (textureNames[entry.texture] || "No especificada");
-      const observation = document.createElement("p");
+    texture.textContent =
+      "Textura: " + (textureNames[entry.texture] || "No especificada");
+
+    const observation = document.createElement("p");
     observation.textContent =
       "Observaciones: " + entry.observation;
 
@@ -913,7 +898,6 @@ function renderTracking() {
     list.appendChild(card);
   });
 }
-
 
 // ======================================
 // INICIALIZACIÓN
@@ -925,9 +909,9 @@ renderRecipes();
 renderTracking();
 renderFavorites();
 
-// ==================================
+// ======================================
 // EXPLORADOR INTERACTIVO DE NUTRIENTES
-// ==================================
+// ======================================
 
 const nutrientInformation = {
   carbohidratos: {
@@ -961,11 +945,9 @@ const nutrientInformation = {
   }
 };
 
-// Seleccionar botones y espacio de información
 const nutrientButtons = document.querySelectorAll("[data-nutrient]");
 const nutritionDetail = document.getElementById("nutritionDetail");
 
-// Activar los botones
 nutrientButtons.forEach(button => {
   button.addEventListener("click", () => {
     const nutrient = button.dataset.nutrient;
