@@ -746,7 +746,7 @@ function showRecipeDetail(recipe) {
     <p><strong>Texture:</strong> ${escapeHTML(textureNames[recipe.texture] || "Not specified")}</p>
     <p><strong>Ingredients:</strong> ${(recipe.ingredients || []).map(escapeHTML).join(", ")}</p>
     <p><strong>Preparation:</strong> ${(recipe.instructions || []).map(escapeHTML).join("<br>")}</p>
-    <p><strong>Reported allergens:</strong> ${(recipe.allergens || []).map(escapeHTML).join(", ") || "Not specified")}</p>
+    <p><strong>Reported allergens:</strong> ${(recipe.allergens || []).map(escapeHTML).join(", ") || "Not specified"}</p>
     <p><strong>Preparation:</strong> ${(recipe.instructions || []).map(escapeHTML).join("<br>")}</p>
     <p><strong>Reported allergens:</strong> ${(recipe.allergens || []).map(escapeHTML).join(", ") || "Not specified"}</p>
     <p><small>This recipe must be professionally reviewed before being used as feeding guidance.</small></p>
