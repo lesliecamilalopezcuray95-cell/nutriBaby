@@ -1,7 +1,7 @@
 import { createClient } from
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// Conserva aquí tu URL y tu clave pública actuales.
+// Keep your current Supabase URL and public key here.
 const SUPABASE_URL = "https://mjuwhqgbvisaxnxptwuy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_h1ysiC5rnoDo-v9P4A7DPA_ofHuOhqg";
 
@@ -42,11 +42,11 @@ registerForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("registerPassword").value;
 
   if (password.length < 8) {
-    showMessage("La contraseña debe tener al menos 8 caracteres.");
+    showMessage("Your password must contain at least 8 characters.");
     return;
   }
 
-  showMessage("Creando tu cuenta...");
+  showMessage("Creating your account...");
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -62,7 +62,7 @@ registerForm.addEventListener("submit", async (event) => {
     await activateUser(data.session.user);
   } else {
     showMessage(
-      "¡Cuenta creada! Revisa tu correo y confirma tu dirección antes de iniciar sesión."
+      "Account created! Check your email and confirm your address before signing in."
     );
   }
 });
@@ -73,7 +73,7 @@ loginForm.addEventListener("submit", async (event) => {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  showMessage("Iniciando sesión...");
+  showMessage("Signing in...");
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -81,7 +81,7 @@ loginForm.addEventListener("submit", async (event) => {
   });
 
   if (error) {
-    showMessage("No se pudo iniciar sesión. Revisa tu correo y contraseña.");
+    showMessage("Unable to sign in. Please check your email and password.");
     return;
   }
 
@@ -91,7 +91,7 @@ loginForm.addEventListener("submit", async (event) => {
 async function activateUser(user) {
   currentUser = user;
 
-  showMessage("Cargando tu información...");
+  showMessage("Loading your information...");
 
   const cacheKey = `nutribaby_data_${user.id}`;
 
@@ -103,7 +103,7 @@ async function activateUser(user) {
 
   if (error) {
     showMessage(
-      "No se pudieron cargar tus datos. Revisa la tabla y sus permisos en Supabase."
+      "Your data could not be loaded. Please check the table and its permissions in Supabase."
     );
     return;
   }
@@ -124,7 +124,7 @@ async function activateUser(user) {
     localStorage.removeItem("nutribaby_data");
   }
 
-  // Guarda una copia independiente para cada cuenta y sincroniza con Supabase.
+  // Save an independent copy for each account and synchronize it with Supabase.
   window.nutriBabySync = (newData) => {
     if (!currentUser) return;
 
@@ -139,18 +139,18 @@ async function activateUser(user) {
         syncData(newData);
       }, 700);
     } catch (error) {
-      console.error("Error al guardar los datos:", error);
+      console.error("Error saving data:", error);
     }
   };
 
-  // Si hay datos locales pero todavía no están en Supabase, los subimos.
+  // Upload locally stored data if it is not yet available in Supabase.
   if (!data && savedData) {
     await syncData(savedData);
   }
 
   if (!scriptLoaded) {
     const script = document.createElement("script");
-    script.src = "script.js?v=9";
+    script.src = "script.js?v=10";
 
     script.onload = () => {
       scriptLoaded = true;
@@ -160,12 +160,12 @@ async function activateUser(user) {
     };
 
     script.onerror = () => {
-      showMessage("No se pudo cargar NutriBaby. Revisa script.js.");
+      showMessage("NutriBaby could not be loaded. Please check script.js.");
     };
 
     document.body.appendChild(script);
   } else {
-    showApp("homePage");
+    showApp(savedData?.babyProfile ? "homePage" : "registrationPage");
   }
 }
 
@@ -181,7 +181,7 @@ async function syncData(data) {
     });
 
   if (error) {
-    console.error("Error al sincronizar con Supabase:", error);
+    console.error("Error synchronizing with Supabase:", error);
   }
 }
 
@@ -215,7 +215,7 @@ logoutButton.addEventListener("click", async () => {
 
   if (error) {
     logoutButton.disabled = false;
-    showMessage("No se pudo cerrar sesión.");
+    showMessage("Unable to sign out.");
     return;
   }
 
@@ -231,7 +231,7 @@ async function startNutriBaby() {
   const { data, error } = await supabase.auth.getSession();
 
   if (error) {
-    showMessage("No se pudo comprobar tu sesión.");
+    showMessage("Unable to check your session.");
     return;
   }
 

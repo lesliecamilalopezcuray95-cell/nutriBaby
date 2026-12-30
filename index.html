@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,102 +11,102 @@
 
 <header>
   <h1>NutriBaby 🍼</h1>
-  <p>Pequeños pasos para una alimentación saludable</p>
+  <p>Small steps towards healthy nutrition</p>
 </header>
 
 <button id="logoutButton" type="button" hidden>
-  Cerrar sesión
+  Log out
 </button>
 
 <main>
 
   <!-- ================================= -->
-  <!-- REGISTRO E INICIO DE SESIÓN -->
+  <!-- REGISTRATION AND LOGIN -->
   <!-- ================================= -->
 
   <section id="authPage" class="page">
 
     <div class="welcome">
       <div class="big-emoji">🧸</div>
-      <h2>¡Bienvenido a NutriBaby!</h2>
-      <p>Pequeños pasos para una alimentación saludable 💗</p>
+      <h2>Welcome to NutriBaby!</h2>
+      <p>Small steps towards healthy nutrition 💗</p>
     </div>
 
-    <!-- CREAR CUENTA -->
+    <!-- CREATE ACCOUNT -->
     <div class="info-card" id="registerBox">
 
-      <h2>Crear cuenta 💗</h2>
+      <h2>Create an account 💗</h2>
 
       <form id="registerForm" class="app-form">
 
-        <label for="registerEmail">Correo electrónico</label>
+        <label for="registerEmail">Email address</label>
         <input
           type="email"
           id="registerEmail"
-          placeholder="correo@ejemplo.com"
+          placeholder="email@example.com"
           autocomplete="email"
           required
         >
 
-        <label for="registerPassword">Contraseña</label>
+        <label for="registerPassword">Password</label>
         <input
           type="password"
           id="registerPassword"
-          placeholder="Mínimo 8 caracteres"
+          placeholder="At least 8 characters"
           minlength="8"
           autocomplete="new-password"
           required
         >
 
         <button type="submit" class="register-button">
-          Crear cuenta ♡
+          Create account ♡
         </button>
 
       </form>
 
-      <p>¿Ya tienes una cuenta?</p>
+      <p>Already have an account?</p>
 
       <button type="button" id="showLogin">
-        Iniciar sesión
+        Log in
       </button>
 
     </div>
 
-    <!-- INICIAR SESIÓN -->
+    <!-- LOG IN -->
     <div class="info-card" id="loginBox" hidden>
 
-      <h2>Iniciar sesión 🍼</h2>
+      <h2>Log in 🍼</h2>
 
       <form id="loginForm" class="app-form">
 
-        <label for="loginEmail">Correo electrónico</label>
+        <label for="loginEmail">Email address</label>
         <input
           type="email"
           id="loginEmail"
-          placeholder="correo@ejemplo.com"
+          placeholder="email@example.com"
           autocomplete="email"
           required
         >
 
-        <label for="loginPassword">Contraseña</label>
+        <label for="loginPassword">Password</label>
         <input
           type="password"
           id="loginPassword"
-          placeholder="Tu contraseña"
+          placeholder="Your password"
           autocomplete="current-password"
           required
         >
 
         <button type="submit" class="register-button">
-          Ingresar ♡
+          Log in ♡
         </button>
 
       </form>
 
-      <p>¿Todavía no tienes una cuenta?</p>
+      <p>Don't have an account yet?</p>
 
       <button type="button" id="showRegister">
-        Crear cuenta
+        Create account
       </button>
 
     </div>
@@ -114,64 +114,64 @@
     <p id="authMessage" role="status" aria-live="polite"></p>
 
     <p class="small-note">
-      NutriBaby es un prototipo educativo.
-      Utiliza información ficticia durante las pruebas.
+      NutriBaby is an educational prototype.
+      Please use fictional information during testing.
     </p>
 
   </section>
 
 
   <!-- ================================= -->
-  <!-- REGISTRO DEL BEBÉ -->
+  <!-- BABY REGISTRATION -->
   <!-- ================================= -->
 
   <section id="registrationPage" class="page">
 
     <div class="welcome">
       <div class="big-emoji">🧸</div>
-      <h2>¡Bienvenido a NutriBaby!</h2>
-      <p>Antes de comenzar, conozcamos un poquito al bebé.</p>
+      <h2>Welcome to NutriBaby!</h2>
+      <p>Before we begin, let's get to know a little about the baby.</p>
     </div>
 
     <div class="info-card">
 
-      <h2 id="formTitle">Perfil del bebé 💗</h2>
+      <h2 id="formTitle">Baby Profile 💗</h2>
 
       <form id="profileForm" class="app-form">
 
-        <label for="babyName">Nombre o apodo del bebé</label>
+        <label for="babyName">Baby's name or nickname</label>
         <input
           type="text"
           id="babyName"
-          placeholder="Ej. Mi pequeño"
+          placeholder="E.g. My little one"
           required
         >
 
-        <label for="birthDate">Fecha de nacimiento</label>
+        <label for="birthDate">Date of birth</label>
         <input type="date" id="birthDate" required>
 
-        <label for="allergies">Alergias conocidas</label>
+        <label for="allergies">Known allergies</label>
         <textarea
           id="allergies"
-          placeholder="Ej. huevo, leche, maní. Separa cada una con comas."
+          placeholder="E.g. eggs, milk, peanuts. Separate each item with commas."
         ></textarea>
 
-        <label for="feedingTexture">Textura que consume actualmente</label>
+        <label for="feedingTexture">Current food texture</label>
 
         <select id="feedingTexture">
-          <option value="">Todavía no especificada</option>
-          <option value="papillas">Papillas y purés</option>
-          <option value="machacados">Texturas machacadas</option>
-          <option value="blandos">Texturas blandas y espesas</option>
+          <option value="">Not specified yet</option>
+          <option value="papillas">Purees and mashed foods</option>
+          <option value="machacados">Mashed textures</option>
+          <option value="blandos">Soft and thick textures</option>
         </select>
 
         <label for="feedingInfo">
-          Información adicional sobre su alimentación
+          Additional feeding information
         </label>
 
         <textarea
           id="feedingInfo"
-          placeholder="Observaciones importantes..."
+          placeholder="Important observations..."
         ></textarea>
 
         <button
@@ -179,14 +179,14 @@
           id="profileSubmitButton"
           class="register-button"
         >
-          Registrar bebé ♡
+          Register baby ♡
         </button>
 
       </form>
 
       <p class="small-note">
-        Prototipo de prueba. Utiliza datos ficticios.
-        La información alimentaria debe ser revisada por profesionales.
+        Testing prototype. Use fictional information.
+        Feeding information should be reviewed by healthcare professionals.
       </p>
 
     </div>
@@ -195,44 +195,44 @@
 
 
   <!-- ================================= -->
-  <!-- MENÚ PRINCIPAL -->
+  <!-- HOME PAGE -->
   <!-- ================================= -->
 
   <section id="homePage" class="page">
 
     <div class="welcome">
-      <h2 id="welcomeMessage">¡Hola! 💗</h2>
-      <p>¿Qué quieres consultar hoy?</p>
+      <h2 id="welcomeMessage">Hello! 💗</h2>
+      <p>What would you like to explore today?</p>
     </div>
 
     <div class="menu-grid">
 
       <button class="menu-card pink" data-page="recipesPage">
-        🍓<span>Recetario</span>
+        🍓<span>Recipe Collection</span>
       </button>
 
       <button class="menu-card purple" data-page="preparationPage">
-        🥣<span>Preparación</span>
+        🥣<span>Food Preparation</span>
       </button>
 
       <button class="menu-card mint" data-page="trackingPage">
-        📖<span>Registro alimentario</span>
+        📖<span>Food Tracking</span>
       </button>
 
       <button class="menu-card yellow" data-page="nutritionPage">
-        🧸<span>Nutrición</span>
+        🧸<span>Nutrition</span>
       </button>
 
       <button class="menu-card blue" data-page="profilePage">
-        👶<span>Perfil del bebé</span>
+        👶<span>Baby Profile</span>
       </button>
 
       <button class="menu-card peach" data-page="alertsPage">
-        ⚠️<span>Seguridad</span>
+        ⚠️<span>Safety</span>
       </button>
 
       <button class="menu-card lilac" data-page="favoritesPage">
-        💗<span>Favoritos</span>
+        💗<span>Favorites</span>
       </button>
 
       <button class="menu-card aqua" data-page="assistantPage">
@@ -245,34 +245,34 @@
 
 
   <!-- ================================= -->
-  <!-- RECETARIO -->
+  <!-- RECIPE COLLECTION -->
   <!-- ================================= -->
 
   <section id="recipesPage" class="page">
 
-    <h2>Recetario 🍓</h2>
+    <h2>Recipe Collection 🍓</h2>
 
     <p>
-      Indica qué ingredientes tienes disponibles.
-      NutriBaby buscará preparaciones que coincidan con todos los filtros.
+      Enter the ingredients you have available.
+      NutriBaby will look for preparations matching the available filters.
     </p>
 
     <article class="info-card">
 
-      <h3>🧺 Ingredientes disponibles</h3>
+      <h3>🧺 Available Ingredients</h3>
 
       <form id="ingredientForm" class="app-form">
 
-        <label for="ingredientInput">¿Qué tienes en casa?</label>
+        <label for="ingredientInput">What do you have at home?</label>
 
         <input
           type="text"
           id="ingredientInput"
-          placeholder="Escribe un ingrediente..."
+          placeholder="Enter an ingredient..."
           autocomplete="off"
         >
 
-        <button type="submit">+ Agregar ingrediente</button>
+        <button type="submit">+ Add ingredient</button>
 
       </form>
 
@@ -283,23 +283,23 @@
         id="clearIngredients"
         class="secondary-button"
       >
-        Limpiar ingredientes
+        Clear ingredients
       </button>
 
     </article>
 
     <article class="info-card">
 
-      <h3>🔎 Buscar preparaciones</h3>
+      <h3>🔎 Search Preparations</h3>
 
       <input
         type="search"
         id="recipeSearch"
-        placeholder="Buscar por nombre o ingrediente..."
+        placeholder="Search by name or ingredient..."
       >
 
       <p id="recipeFilterInfo" class="small-note">
-        Primero registra la textura del bebé y los ingredientes disponibles.
+        First, register the baby's food texture and available ingredients.
       </p>
 
     </article>
@@ -309,50 +309,50 @@
     <div id="recipeDetail" class="info-card" hidden></div>
 
     <div class="notice">
-      Las preparaciones solo podrán aparecer cuando sus ingredientes,
-      alérgenos, textura y seguridad hayan sido revisados por profesionales.
+      Preparations will only be displayed once their ingredients,
+      allergens, textures and safety have been reviewed by professionals.
     </div>
 
   </section>
 
 
   <!-- ================================= -->
-  <!-- PREPARACIÓN -->
+  <!-- FOOD PREPARATION -->
   <!-- ================================= -->
 
   <section id="preparationPage" class="page">
 
-    <h2>Guía de preparación 🥣</h2>
+    <h2>Food Preparation Guide 🥣</h2>
 
     <article class="info-card">
-      <h3>🧼 Higiene</h3>
+      <h3>🧼 Hygiene</h3>
       <p>
-        La limpieza de manos, superficies y utensilios es importante
-        al preparar alimentos.
+        Clean hands, surfaces and utensils are important
+        when preparing food.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>❄️ Conservación</h3>
+      <h3>❄️ Food Storage</h3>
       <p>
-        Los alimentos deben almacenarse de manera segura,
-        respetando las recomendaciones de conservación.
+        Food should be stored safely,
+        following appropriate storage recommendations.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>🥄 Texturas</h3>
+      <h3>🥄 Food Textures</h3>
       <p>
-        La textura debe adaptarse a la etapa de desarrollo
-        y habilidades del bebé.
+        Food textures should be adapted to the baby's
+        developmental stage and feeding skills.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>⚠️ Prevención de atragantamiento</h3>
+      <h3>⚠️ Choking Prevention</h3>
       <p>
-        Consulta orientación pediátrica sobre los alimentos
-        y texturas apropiados para cada etapa.
+        Seek pediatric guidance about foods
+        and textures appropriate for each developmental stage.
       </p>
     </article>
 
@@ -360,45 +360,45 @@
 
 
   <!-- ================================= -->
-  <!-- REGISTRO ALIMENTARIO -->
+  <!-- FOOD TRACKING -->
   <!-- ================================= -->
 
   <section id="trackingPage" class="page">
 
-    <h2>Registro alimentario 📖</h2>
+    <h2>Food Tracking 📖</h2>
 
-    <p>Registra los alimentos y la textura que consume actualmente.</p>
+    <p>Record the foods and textures the baby currently eats.</p>
 
     <form id="trackingForm" class="app-form">
 
-      <label for="foodName">Alimento registrado</label>
+      <label for="foodName">Food item</label>
       <input
         type="text"
         id="foodName"
-        placeholder="Nombre del alimento"
+        placeholder="Food name"
         required
       >
 
-      <label for="foodDate">Fecha</label>
+      <label for="foodDate">Date</label>
       <input type="date" id="foodDate" required>
 
-      <label for="trackingTexture">Textura registrada</label>
+      <label for="trackingTexture">Recorded texture</label>
 
       <select id="trackingTexture">
-        <option value="">No actualizar la textura</option>
-        <option value="papillas">Papillas y purés</option>
-        <option value="machacados">Texturas machacadas</option>
-        <option value="blandos">Texturas blandas y espesas</option>
+        <option value="">Do not update the texture</option>
+        <option value="papillas">Purees and mashed foods</option>
+        <option value="machacados">Mashed textures</option>
+        <option value="blandos">Soft and thick textures</option>
       </select>
 
-      <label for="foodObservation">Observaciones</label>
+      <label for="foodObservation">Observations</label>
 
       <textarea
         id="foodObservation"
-        placeholder="Escribe tus observaciones..."
+        placeholder="Write your observations..."
       ></textarea>
 
-      <button type="submit">Guardar registro ♡</button>
+      <button type="submit">Save record ♡</button>
 
     </form>
 
@@ -408,59 +408,59 @@
 
 
   <!-- ================================= -->
-  <!-- NUTRICIÓN -->
+  <!-- NUTRITION -->
   <!-- ================================= -->
 
   <section id="nutritionPage" class="page">
 
-    <h2>Aprendamos de nutrición 🧸</h2>
+    <h2>Let's Learn About Nutrition 🧸</h2>
 
     <article class="info-card">
-      <h3>🍞 Carbohidratos</h3>
-      <p>Son una fuente importante de energía para el organismo.</p>
+      <h3>🍞 Carbohydrates</h3>
+      <p>They are an important source of energy for the body.</p>
     </article>
 
     <article class="info-card">
-      <h3>🥚 Proteínas</h3>
-      <p>Participan en el crecimiento y mantenimiento de los tejidos.</p>
+      <h3>🥚 Proteins</h3>
+      <p>They support the growth and maintenance of body tissues.</p>
     </article>
 
     <article class="info-card">
-      <h3>🥑 Grasas</h3>
-      <p>Cumplen funciones importantes en el organismo y en el desarrollo.</p>
+      <h3>🥑 Fats</h3>
+      <p>They play important roles in the body and in development.</p>
     </article>
 
     <article class="info-card">
-      <h3>🍊 Vitaminas y minerales</h3>
-      <p>Contribuyen a diferentes funciones del cuerpo.</p>
+      <h3>🍊 Vitamins and Minerals</h3>
+      <p>They contribute to different functions in the body.</p>
     </article>
 
     <article class="info-card">
 
-      <h3>🔬 Explora los nutrientes</h3>
+      <h3>🔬 Explore Nutrients</h3>
 
-      <p>Selecciona un nutriente para conocer su función general.</p>
+      <p>Select a nutrient to learn about its general function.</p>
 
       <div class="nutrition-options">
 
         <button type="button" data-nutrient="carbohidratos">
-          🍞 Carbohidratos
+          🍞 Carbohydrates
         </button>
 
         <button type="button" data-nutrient="proteinas">
-          🥚 Proteínas
+          🥚 Proteins
         </button>
 
         <button type="button" data-nutrient="grasas">
-          🥑 Grasas
+          🥑 Fats
         </button>
 
         <button type="button" data-nutrient="hierro">
-          🩸 Hierro
+          🩸 Iron
         </button>
 
         <button type="button" data-nutrient="calcio">
-          🥛 Calcio
+          🥛 Calcium
         </button>
 
         <button type="button" data-nutrient="zinc">
@@ -474,23 +474,23 @@
         class="info-card"
         aria-live="polite"
       >
-        <p>Selecciona un nutriente para consultar su información.</p>
+        <p>Select a nutrient to explore its information.</p>
       </div>
 
     </article>
 
     <article class="info-card">
 
-      <h3>📚 Fuentes de consulta</h3>
+      <h3>📚 Reference Sources</h3>
 
-      <p>Consulta las guías oficiales utilizadas como referencia educativa.</p>
+      <p>Explore the official guidelines used as educational references.</p>
 
       <a
         href="https://alimentacionsaludable.ins.gob.pe/ninos-y-ninas/alimentacion-complementaria"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Instituto Nacional de Salud ↗
+        National Institute of Health of Peru ↗
       </a>
 
       <br>
@@ -500,57 +500,56 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        Guías alimentarias del MINSA ↗
+        MINSA Dietary Guidelines ↗
       </a>
 
     </article>
 
     <div class="notice">
-      Esta sección es educativa. Las necesidades nutricionales
-      deben valorarse con orientación profesional.
+      This section is educational. Nutritional needs
+      should be assessed with professional guidance.
     </div>
 
   </section>
 
 
   <!-- ================================= -->
-  <!-- SEGURIDAD -->
+  <!-- SAFETY -->
   <!-- ================================= -->
 
   <section id="alertsPage" class="page">
 
-    <h2>Seguridad y alertas ⚠️</h2>
+    <h2>Safety and Alerts ⚠️</h2>
 
     <article class="info-card">
-      <h3>🚨 Alergias</h3>
+      <h3>🚨 Allergies</h3>
       <p>
-        Ante una posible reacción alimentaria, busca orientación médica.
-        Si hay dificultad para respirar o una reacción grave,
-        solicita atención de emergencia inmediatamente.
+        If a possible food allergic reaction occurs, seek medical advice.
+        If there is difficulty breathing or a severe reaction,
+        seek emergency medical care immediately.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>🧼 Higiene alimentaria</h3>
+      <h3>🧼 Food Hygiene</h3>
       <p>
-        Mantén limpios los utensilios y las superficies
-        donde se preparan los alimentos.
+        Keep utensils and surfaces used to prepare food clean.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>🥄 Atragantamiento</h3>
+      <h3>🥄 Choking Prevention</h3>
       <p>
-        Infórmate sobre los riesgos de atragantamiento
-        y las formas seguras de ofrecer alimentos.
+        Learn about choking risks
+        and safe ways to offer food.
       </p>
     </article>
 
     <article class="info-card">
-      <h3>👩‍⚕️ Orientación profesional</h3>
+      <h3>👩‍⚕️ Professional Guidance</h3>
       <p>
-        NutriBaby no sustituye las consultas pediátricas
-        ni la evaluación de profesionales de salud.
+        NutriBaby does not replace pediatric consultations
+        or assessments by healthcare professionals.
       </p>
     </article>
 
@@ -558,22 +557,22 @@
 
 
   <!-- ================================= -->
-  <!-- FAVORITOS -->
+  <!-- FAVORITES -->
   <!-- ================================= -->
 
   <section id="favoritesPage" class="page">
 
-    <h2>Mis favoritos 💗</h2>
+    <h2>My Favorites 💗</h2>
 
     <div id="favoriteList" class="content-grid">
-      <p>Aún no tienes favoritos.</p>
+      <p>You don't have any favorites yet.</p>
     </div>
 
   </section>
 
 
   <!-- ================================= -->
-  <!-- ASISTENTE -->
+  <!-- NUTRIBABY AI ASSISTANT -->
   <!-- ================================= -->
 
   <section id="assistantPage" class="page">
@@ -585,15 +584,41 @@
       <h2>NutriBaby AI</h2>
 
       <p>
-        Un espacio pensado para ayudar a organizar información
-        y comprender conceptos básicos sobre alimentación infantil.
+        Your educational assistant for infant nutrition.
       </p>
 
       <div class="notice">
-        Esta función es una demostración visual.
-        Todavía no está conectada a una inteligencia artificial
-        y no ofrece diagnósticos ni tratamientos.
+        Educational prototype. It does not replace assessment
+        or recommendations from a healthcare professional.
       </div>
+
+      <div id="chatMessages" class="chat-messages"
+           aria-live="polite">
+
+        <div class="bot-message">
+          Hello! I'm NutriBaby AI. 🌱
+          I can help you understand infant nutrition concepts
+          and explore the features of this application.
+          What would you like to learn?
+        </div>
+
+      </div>
+
+      <form id="chatForm" class="chat-form">
+
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Type your question..."
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" id="sendMessage">
+          Send
+        </button>
+
+      </form>
 
     </div>
 
@@ -601,39 +626,38 @@
 
 
   <!-- ================================= -->
-  <!-- PERFIL DEL BEBÉ -->
+  <!-- BABY PROFILE -->
   <!-- ================================= -->
 
   <section id="profilePage" class="page">
 
-    <h2>Perfil del bebé 👶</h2>
+    <h2>Baby Profile 👶</h2>
 
     <div class="info-card" id="savedProfile">
-      No hay un perfil registrado.
+      No profile has been registered.
     </div>
 
     <button type="button" id="editProfileButton">
-      ✏️ Editar perfil
+      ✏️ Edit profile
     </button>
 
   </section>
 
 
-  <!-- VOLVER AL MENÚ -->
-
+  <!-- BACK TO HOME -->
   <button id="backHome" class="back-button" hidden>
-    ← Volver al menú
+    ← Back to home
   </button>
 
 </main>
 
 
 <footer>
-  <p>NutriBaby ♡ Cuidar, aprender y crecer.</p>
+  <p>NutriBaby ♡ Caring, learning and growing.</p>
 </footer>
 
 
-<!-- AUTENTICACIÓN Y CARGA DE LA APLICACIÓN -->
+<!-- AUTHENTICATION AND APPLICATION LOADING -->
 <script type="module" src="auth.js"></script>
 
 </body>
