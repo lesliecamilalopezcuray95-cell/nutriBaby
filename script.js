@@ -1014,6 +1014,40 @@ function getAssistantResponse(message) {
   const text = normalizeText(message);
 
   if (
+    text.includes("formula") ||
+    text.includes("4-month-old") ||
+    text.includes("four months")
+  ) {
+    return "Yes. Infant formula is an appropriate source of nutrition when needed. At 4 months, breast milk or infant formula should remain the baby's main source of nutrition. Complementary feeding is generally recommended around 6 months. Consult a pediatric healthcare professional about individual needs.";
+  }
+
+  if (
+    text.includes("breastfeeding") ||
+    text.includes("breast milk")
+  ) {
+    return "Breast milk provides important nutrients for babies. Exclusive breastfeeding is generally recommended for the first 6 months when possible.";
+  }
+
+  if (
+    text.includes("honey")
+  ) {
+    return "Never give honey to babies younger than 12 months because of the risk of infant botulism.";
+  }
+
+  if (
+    text.includes("water")
+  ) {
+    return "Babies under 6 months generally receive the hydration they need from breast milk or infant formula. Consult a pediatric healthcare professional about individual needs.";
+  }
+
+  if (
+    text.includes("solid foods") ||
+    text.includes("complementary feeding")
+  ) {
+    return "Complementary feeding generally begins around 6 months, when babies show signs of developmental readiness.";
+  }
+
+  if (
     text.includes("hello") ||
     text.includes("hi") ||
     text.includes("hey")
