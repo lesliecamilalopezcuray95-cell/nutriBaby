@@ -658,6 +658,56 @@
 
 
 <!-- AUTHENTICATION AND APPLICATION LOADING -->
+
+<script>
+const NUTRIBABY_API = "https://nutribaby-ai.lesliecamilalopezcuray95.workers.dev";
+
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+const sendButton = document.getElementById("sendMessage");
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "user-message";
+  userMessage.textContent = question;
+  chatMessages.appendChild(userMessage);
+
+  chatInput.value = "";
+  sendButton.disabled = true;
+
+  const loadingMessage = document.createElement("div");
+  loadingMessage.className = "bot-message";
+  loadingMessage.textContent = "NutriBaby is preparing your answer...";
+  chatMessages.appendChild(loadingMessage);
+
+  try {
+    const response = await fetch(NUTRIBABY_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: question })
+    });
+
+    const data = await response.json();
+
+    loadingMessage.textContent = response.ok
+      ? data.reply
+      : (data.error || "Unable to answer right now.");
+
+  } catch (error) {
+    loadingMessage.textContent = "Connection error. Please try again.";
+  } finally {
+    sendButton.disabled = false;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+});
+</script>
+
 <script type="module" src="auth.js"></script>
 
 </body>
