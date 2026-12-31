@@ -591,6 +591,47 @@ function renderRecipes() {
 
   results.innerHTML = "";
 
+  const demoRecipes = [
+  {
+    name: "Creamy Avocado",
+    emoji: "🥑",
+    ingredients: "Avocado",
+    description: "Mashed ripe avocado. Main nutrient: healthy fats."
+  },
+  {
+    name: "Soft Pear Puree",
+    emoji: "🍐",
+    ingredients: "Pear",
+    description: "Cooked and mashed pear. Contains fiber and vitamin C."
+  },
+  {
+    name: "Sweet Potato Mash",
+    emoji: "🍠",
+    ingredients: "Sweet potato",
+    description: "Thoroughly cooked and mashed sweet potato. Contains beta-carotene."
+  }
+];
+
+demoRecipes
+  .filter(recipe =>
+    normalizeText(
+      recipe.name + " " + recipe.ingredients
+    ).includes(search)
+  )
+  .forEach(recipe => {
+    const card = document.createElement("article");
+    card.className = "recipe-card";
+
+    card.innerHTML = `
+      <h3>${recipe.emoji} ${recipe.name}</h3>
+      <p><strong>Ingredient:</strong> ${recipe.ingredients}</p>
+      <p>${recipe.description}</p>
+      <p>Educational demonstration — not a professionally validated recipe.</p>
+    `;
+
+    results.appendChild(card);
+  });
+
   if (!babyProfile || !babyProfile.texture) {
     info.textContent = "Complete the baby profile to explore the educational cards.";
     results.textContent = "No food texture has been registered yet.";
