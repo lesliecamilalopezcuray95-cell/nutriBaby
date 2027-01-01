@@ -416,7 +416,7 @@ function renderProfile() {
     <h3>🧸 ${escapeHTML(babyProfile.name)}</h3>
     <p><strong>Date of birth:</strong> ${escapeHTML(babyProfile.birthDate)}</p>
     <p><strong>Calculated age:</strong> ${escapeHTML(calculateAge(babyProfile.birthDate))}</p>
-   <p><strong>Reported allergens:</strong> ${(recipe.allergens || []).map(escapeHTML).join(", ") || "Not specified"}</p>
+  <p><strong>Reported allergens:</strong> ${escapeHTML(babyProfile.allergies || "Not specified")}</p>
     <p><strong>Registered texture:</strong> ${escapeHTML(textureNames[babyProfile.texture] || "Not specified")}</p>
     <p><strong>Additional information:</strong> ${escapeHTML(babyProfile.feedingInfo)}</p>
     <p><small>Allergy information is reported by the caregiver and does not constitute a medical assessment.</small></p>
