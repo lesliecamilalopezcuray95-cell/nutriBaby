@@ -599,6 +599,7 @@ function renderRecipes() {
     ingredients: "Avocado",
     description: "Mashed ripe avocado. Main nutrient: healthy fats."
   },
+  
   {
     id: "demo-pear",
     name: "Soft Pear Puree",
@@ -606,6 +607,7 @@ function renderRecipes() {
     ingredients: "Pear",
     description: "Cooked and mashed pear. Contains fiber and vitamin C."
   },
+
   {
     id: "demo-sweet-potato",
     name: "Sweet Potato Mash",
@@ -613,6 +615,7 @@ function renderRecipes() {
     ingredients: "Sweet potato",
     description: "Thoroughly cooked and mashed sweet potato. Contains beta-carotene."
   }
+
 ];
 
 demoRecipes
