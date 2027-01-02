@@ -637,20 +637,20 @@ demoRecipes
 
     const favoriteButton = 
     document.createElement("button");
-    favoriteButton.Type = "button";
+    favoriteButton.type = "button";
     favoriteButton.className = "favorite-button";
 
-    favoriteButton.textContenet =
+    favoriteButton.textContent =
     favorites.includes(recipe.id)
     ? "♥ Added to favorites"
   : "♡ Add to favorites";
 
-  favoriteButton.addEvenListener ("click", () => { 
+  favoriteButton.addEventListener ("click", () => { 
     toggleFavorite(recipe);
   });
 
   card.appendChild(favoriteButton);
-  result.appendChild(card);
+  results.appendChild(card);
   });
 
   if (!babyProfile || !babyProfile.texture) {
