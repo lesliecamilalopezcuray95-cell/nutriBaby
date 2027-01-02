@@ -1029,7 +1029,7 @@ const nutrientInformation = {
   }
 };
 
-document.querySelectorAll("").forEach(button => {
+document.querySelectorAll("[data-nutrient]").forEach(button => {
   button.addEventListener("click", function() {
     const nutrient = this.dataset.nutrient;
     const information = nutrientInformation[nutrient];
