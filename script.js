@@ -600,14 +600,14 @@ function renderRecipes() {
     description: "Mashed ripe avocado. Main nutrient: healthy fats."
   },
   {
-    id: "demo-pear"
+    id: "demo-pear",
     name: "Soft Pear Puree",
     emoji: "🍐",
     ingredients: "Pear",
     description: "Cooked and mashed pear. Contains fiber and vitamin C."
   },
   {
-    id: "demo-sweet-potato"
+    id: "demo-sweet-potato",
     name: "Sweet Potato Mash",
     emoji: "🍠",
     ingredients: "Sweet potato",
