@@ -641,7 +641,7 @@ demoRecipes
     favoriteButton.className = "favorite-button";
 
     favoriteButton.textContenet =
-    favorites.incluides(recipe.id)
+    favorites.includes(recipe.id)
     ? "♥ Added to favorites"
   : "♡ Add to favorites";
 
