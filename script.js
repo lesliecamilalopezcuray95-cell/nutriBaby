@@ -593,18 +593,21 @@ function renderRecipes() {
 
   const demoRecipes = [
   {
+    id: "demo-avocado",
     name: "Creamy Avocado",
     emoji: "🥑",
     ingredients: "Avocado",
     description: "Mashed ripe avocado. Main nutrient: healthy fats."
   },
   {
+    id: "demo-pear"
     name: "Soft Pear Puree",
     emoji: "🍐",
     ingredients: "Pear",
     description: "Cooked and mashed pear. Contains fiber and vitamin C."
   },
   {
+    id: "demo-sweet-potato"
     name: "Sweet Potato Mash",
     emoji: "🍠",
     ingredients: "Sweet potato",
@@ -629,7 +632,22 @@ demoRecipes
       <p>Educational demonstration — not a professionally validated recipe.</p>
     `;
 
-    results.appendChild(card);
+    const favoriteButton = 
+    document.createElement("button");
+    favoriteButton.Type = "button";
+    favoriteButton.className = "favorite-button";
+
+    favoriteButton.textContenet =
+    favorites.incluides(recipe.id)
+    ? "♥ Added to favorites"
+  : "♡ Add to favorites";
+
+  favoriteButton.addEvenListener ("click", () => { 
+    toggleFavorite(recipe);
+  });
+
+  card.appendChild(favoriteButton);
+  result.appendChild(card);
   });
 
   if (!babyProfile || !babyProfile.texture) {
@@ -1008,7 +1026,7 @@ const nutrientInformation = {
   }
 };
 
-document.querySelectorAll("[data-nutrient]").forEach(button => {
+document.querySelectorAll("").forEach(button => {
   button.addEventListener("click", function() {
     const nutrient = this.dataset.nutrient;
     const information = nutrientInformation[nutrient];
