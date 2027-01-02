@@ -655,7 +655,6 @@ demoRecipes
 
   if (!babyProfile || !babyProfile.texture) {
     info.textContent = "Complete the baby profile to explore the educational cards.";
-    results.textContent = "No food texture has been registered yet.";
     return;
   }
 
